@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T13:46:15+00:00",
+ "generated_at": "2026-11-29T13:52:22+00:00",
  "status": "attention",
  "log_available": true,
  "last_24h": {
@@ -143,9 +143,13 @@
   "Starafrica changed 33.9% on 2026-11-20, and no corporate action explains it. Check for a split or an announcement."
  ],
  "weak_topics": [],
- "fixes": [],
+ "fixes": [
+  "Add a rule: if a one-day price change is more than 20%, mark the price as unconfirmed and state the reason.",
+  "Check corporate_actions.csv for missing split records and add the missing entry.",
+  "Change the answer rules: report a suspect price as a data error, not as a market move."
+ ],
  "review_model": "Caimex2/deepseek-ai/DeepSeek-V4-Flash",
- "review_error": "Caimex did not reply.",
+ "review_error": null,
  "workflows": [
   {
    "name": "Deploy chatbot",
