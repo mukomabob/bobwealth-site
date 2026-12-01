@@ -1,30 +1,325 @@
 {
-  "generated": "2026-10-17T16:59:24.321Z",
+  "generated": "2026-12-01T22:36:39.880Z",
   "source": "https://www.remax.co.za (Zimbabwe listings)",
   "note": "Synced daily from remax.co.za by .github/workflows/remax-sync.yml",
   "listings": [
     {
-      "listing_ref": "RMX-R1000746486",
-      "listing_type": "Rent",
+      "listing_ref": "RMX-S75155224",
+      "listing_type": "Sale",
       "status": "Active",
-      "property_type": "House",
-      "title": "6 Bedroom House To Rent in Glen Lorne",
-      "suburb": "Glen Lorne",
+      "property_type": "Place",
+      "title": "Vacant Land / Plot in Borrowdale Brooke For Sale",
+      "suburb": "Borrowdale Brooke",
       "region": "Harare",
-      "price_usd": 4500,
-      "price_period": "per month",
-      "bedrooms": 6,
-      "bathrooms": 6,
-      "parking": 1,
+      "price_usd": 930000,
+      "price_period": null,
+      "bedrooms": null,
+      "bathrooms": null,
+      "parking": null,
       "stand_size_m2": null,
       "floor_size_m2": null,
       "features": [],
-      "listed_date": "2026-10-16",
+      "listed_date": null,
+      "agent": null,
+      "url": "https://www.remax.co.za/property-for-sale-zimbabwe/harare/harare/borrowdale-brooke/-vacant-land-plot-for-sale-in-borrowdale-brooke-75155224",
+      "summary": ""
+    },
+    {
+      "listing_ref": "RMX-S1001645741",
+      "listing_type": "Sale",
+      "status": "Active",
+      "property_type": "House",
+      "title": "4 Bedroom House For Sale in Waterfalls",
+      "suburb": "Waterfalls",
+      "region": "Harare",
+      "price_usd": 175000,
+      "price_period": null,
+      "bedrooms": 4,
+      "bathrooms": 2,
+      "parking": 4,
+      "stand_size_m2": 1000,
+      "floor_size_m2": null,
+      "features": [
+        "Cottage",
+        "Walled And Gated",
+        "Garage",
+        "Carport",
+        "Ensuite",
+        "Fireplace",
+        "Water Tank",
+        "Solar Geyser",
+        "Fitted Kitchen",
+        "Pantry"
+      ],
+      "listed_date": "2026-11-19",
       "agent": {
-        "name": "Farai Madondo"
+        "name": "Marshlee Musonza"
       },
-      "url": "https://www.remax.co.za/property-to-rent-zimbabwe/harare/harare/glen-lorne/6-bedroom-house-to-rent-in-glen-lorne-1000746486",
-      "summary": "6 Bedroom House To Rent in Glen Lorne"
+      "url": "https://www.remax.co.za/property-for-sale-zimbabwe/harare/harare/waterfalls/4-bedroom-house-for-sale-in-waterfalls-1001645741",
+      "summary": "Spacious 4-Bedroom Family Home with Cottage in Waterfalls This residential house sits on an erf of 1000 sqm in the established suburb of Waterfalls, Harare. The home offers four bedrooms, each with its own en-suite bathroom, giving families comfortable privacy. The main bedroom features a shower and bathtub for a restful end to the day. Tiled floors run through the living areas, creating a clean a"
+    },
+    {
+      "listing_ref": "RMX-S1001644544",
+      "listing_type": "Sale",
+      "status": "Active",
+      "property_type": "Vacant Land / Plot",
+      "title": "Vacant Land / Plot in Glen Lorne For Sale",
+      "suburb": "Glen Lorne",
+      "region": "Harare",
+      "price_usd": 850000,
+      "price_period": null,
+      "bedrooms": null,
+      "bathrooms": null,
+      "parking": null,
+      "stand_size_m2": 8000,
+      "floor_size_m2": null,
+      "features": [
+        "Security"
+      ],
+      "listed_date": "2026-11-15",
+      "agent": {
+        "name": "Tina Chadambura"
+      },
+      "url": "https://www.remax.co.za/property-for-sale-zimbabwe/harare/harare/glen-lorne/-vacant-land-plot-for-sale-in-glen-lorne-1001644544",
+      "summary": "Prime 8,000sqm Vacant Land in Umwinsidale, Harare This 8,000sqm vacant plot sits in the established suburb of Umwinsidale, Harare. The land is flat and usable, giving you a clear starting point for a residential build or a future development. Easy access from Enterprise Road makes the site convenient for owners, builders and visitors alike. The plot is fully fenced and has an access gate, which ad"
+    },
+    {
+      "listing_ref": "RMX-S1001644360",
+      "listing_type": "Sale",
+      "status": "Active",
+      "property_type": "House",
+      "title": "3 Bedroom House For Sale in Helensvale",
+      "suburb": "Helensvale",
+      "region": "Harare",
+      "price_usd": 225000,
+      "price_period": null,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "parking": 2,
+      "stand_size_m2": 150,
+      "floor_size_m2": null,
+      "features": [
+        "Security",
+        "Ensuite"
+      ],
+      "listed_date": "2026-11-15",
+      "agent": {
+        "name": "Hatitye Garaba"
+      },
+      "url": "https://www.remax.co.za/property-for-sale-zimbabwe/harare/harare/helensvale/3-bedroom-house-for-sale-in-helensvale-1001644360",
+      "summary": "Three Bedroom Cluster Home in Helensvale with Two Parking Bays This three bedroom, two bathroom cluster home in Helensvale offers a well-planned layout across two levels. The open-plan kitchen features crisp white cabinetry, a stone-look island and warm timber accents. Polished grey floor tiles run through the living areas, which open through glass sliding doors to a leafy garden. The main bedroom"
+    },
+    {
+      "listing_ref": "RMX-S1001644469",
+      "listing_type": "Sale",
+      "status": "Active",
+      "property_type": "House",
+      "title": "4 Bedroom House For Sale in Pomona",
+      "suburb": "Pomona",
+      "region": "Harare",
+      "price_usd": 350000,
+      "price_period": null,
+      "bedrooms": 4,
+      "bathrooms": 4,
+      "parking": 2,
+      "stand_size_m2": 500,
+      "floor_size_m2": null,
+      "features": [
+        "Garage",
+        "Ensuite"
+      ],
+      "listed_date": "2026-11-15",
+      "agent": {
+        "name": "Hatitye Garaba"
+      },
+      "url": "https://www.remax.co.za/property-for-sale-zimbabwe/harare/harare/pomona/4-bedroom-house-for-sale-in-pomona-1001644469",
+      "summary": "Four-Bedroom New Development Homes in Pomona Nyeredzi Ridge, Harare This new development house in Pomona offers four bedrooms and three bathrooms on a 500 square metre erf. The home is set within a gated community, giving residents a secure and well-planned setting. Three of the bedrooms are fitted with en-suite bathrooms, which adds convenience for family living. The property is sold with its con"
+    },
+    {
+      "listing_ref": "RMX-S1001644454",
+      "listing_type": "Sale",
+      "status": "Active",
+      "property_type": "House",
+      "title": "3 Bedroom House For Sale in Hatfield",
+      "suburb": "Hatfield",
+      "region": "Harare",
+      "price_usd": 200000,
+      "price_period": null,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "parking": 2,
+      "stand_size_m2": 500,
+      "floor_size_m2": null,
+      "features": [
+        "Patio"
+      ],
+      "listed_date": "2026-11-15",
+      "agent": {
+        "name": "Hatitye Garaba"
+      },
+      "url": "https://www.remax.co.za/property-for-sale-zimbabwe/harare/harare/hatfield/3-bedroom-house-for-sale-in-hatfield-1001644454",
+      "summary": "3 Bedroom House with Open Plan Living in Hatfield, Harare This three bedroom, two bathroom home sits on a 500 square metre erf in Hatfield. The open plan living and kitchen area is finished in glossy grey cabinetry and polished marble-effect tiles. Recessed lighting runs throughout, giving the home a bright and modern feel. Glass sliding doors open from the lounge onto a covered patio, bringing in"
+    },
+    {
+      "listing_ref": "RMX-R1001640914",
+      "listing_type": "Rent",
+      "status": "Active",
+      "property_type": "Commercial Property",
+      "title": "Commercial Property in Avenues To Rent",
+      "suburb": "Avenues",
+      "region": "Harare",
+      "price_usd": 2400,
+      "price_period": "per month",
+      "bedrooms": null,
+      "bathrooms": 1,
+      "parking": null,
+      "stand_size_m2": null,
+      "floor_size_m2": null,
+      "features": [],
+      "listed_date": "2026-11-01",
+      "agent": {
+        "name": "Paradzai Shumba"
+      },
+      "url": "https://www.remax.co.za/property-to-rent-zimbabwe/harare/harare/avenues/-commercial-property-to-rent-in-avenues-1001640914",
+      "summary": "An excellent opportunity for medical practitioners seeking well-positioned, functional and welcoming consulting premises. Situated in the Avenues, this property offers a practical layout ideally suited to a medical practice, specialist clinic or healthcare facility. The premises comprise: 2 Doctors consulting rooms Reception area 3 waiting rooms Kitchen Toilet facilities for patients and staff The"
+    },
+    {
+      "listing_ref": "RMX-S1001640732",
+      "listing_type": "Sale",
+      "status": "Active",
+      "property_type": "Vacant Land / Plot",
+      "title": "Vacant Land / Plot in Mazowe For Sale",
+      "suburb": "Mazowe",
+      "region": "Mashonaland Central",
+      "price_usd": 36000,
+      "price_period": null,
+      "bedrooms": null,
+      "bathrooms": null,
+      "parking": null,
+      "stand_size_m2": 5,
+      "floor_size_m2": null,
+      "features": [],
+      "listed_date": "2026-10-29",
+      "agent": {
+        "name": "Marshlee Musonza"
+      },
+      "url": "https://www.remax.co.za/property-for-sale-zimbabwe/mashonaland-central/mazowe/mazowe/-vacant-land-plot-for-sale-in-mazowe-1001640732",
+      "summary": "1200 sqm Stand For Sale in Mazowe Town This 1200 sqm stand in Mazowe Town offers a practical opportunity for buyers looking for vacant land in a growing residential area. The plot sits in a semi-rural setting where open views stretch across the valley towards the surrounding hills. Established residential development fills the wider area, giving the stand a clear sense of place. The site is ideal "
+    },
+    {
+      "listing_ref": "RMX-S1001640669",
+      "listing_type": "Sale",
+      "status": "Active",
+      "property_type": "Industrial Property",
+      "title": "Industrial Property in Harare Cbd For Sale",
+      "suburb": "Harare Cbd",
+      "region": "Harare",
+      "price_usd": 80,
+      "price_period": null,
+      "bedrooms": null,
+      "bathrooms": null,
+      "parking": null,
+      "stand_size_m2": null,
+      "floor_size_m2": null,
+      "features": [
+        "Electric Fence",
+        "Security"
+      ],
+      "listed_date": "2026-10-29",
+      "agent": {
+        "name": "Marshlee Musonza"
+      },
+      "url": "https://www.remax.co.za/property-for-sale-zimbabwe/harare/harare/harare-cbd/-industrial-property-for-sale-in-harare-cbd-1001640669",
+      "summary": "Industrial Land for Sale in Mount Hampden, Harare Commercial land for industrial purposes is now selling in Mount Hampden, Harare, along Lomagundi Road. Stand sizes range from 1000 square metres to 6000 square metres. The site is fenced and mostly cleared, with internal dirt roads already cut through the ground. A large steel-framed building is under construction on the plot. Other industrial-styl"
+    },
+    {
+      "listing_ref": "RMX-R1001640715",
+      "listing_type": "Rent",
+      "status": "Active",
+      "property_type": "Townhouse",
+      "title": "3 Bedroom Townhouse To Rent in Borrowdale Brooke",
+      "suburb": "Borrowdale Brooke",
+      "region": "Harare",
+      "price_usd": 3500,
+      "price_period": "per month",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "parking": 2,
+      "stand_size_m2": null,
+      "floor_size_m2": null,
+      "features": [
+        "Borehole",
+        "Carport",
+        "Ensuite",
+        "Patio",
+        "Water Tank",
+        "Solar Geyser",
+        "Scullery",
+        "Furnished"
+      ],
+      "listed_date": "2026-10-29",
+      "agent": {
+        "name": "Marshlee Musonza"
+      },
+      "url": "https://www.remax.co.za/property-to-rent-zimbabwe/harare/harare/borrowdale-brooke/3-bedroom-townhouse-to-rent-in-borrowdale-brooke-1001640715",
+      "summary": "Furnished 3-Bedroom Townhouse to Rent in Borrowdale Brooke This furnished three-bedroom townhouse in Paxford Way, Borrowdale, offers a comfortable and convenient home for a family or executive tenant. The main bedroom has its own ensuite, and the second bathroom and separate guest toilet add practical everyday comfort. An open-plan lounge and kitchen create a bright, sociable living space, with a "
+    },
+    {
+      "listing_ref": "RMX-R1001640621",
+      "listing_type": "Rent",
+      "status": "Active",
+      "property_type": "House",
+      "title": "3 Bedroom House To Rent in Ruwa",
+      "suburb": "Ruwa",
+      "region": "Mashonaland East",
+      "price_usd": 500,
+      "price_period": "per month",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "parking": 1,
+      "stand_size_m2": 300,
+      "floor_size_m2": null,
+      "features": [
+        "Garage",
+        "Carport",
+        "Ensuite",
+        "Patio"
+      ],
+      "listed_date": "2026-10-29",
+      "agent": {
+        "name": "Hatitye Garaba"
+      },
+      "url": "https://www.remax.co.za/property-to-rent-zimbabwe/mashonaland-east/ruwa/ruwa/3-bedroom-house-to-rent-in-ruwa-1001640621",
+      "summary": "Spacious 3-Bedroom House Available for Immediate Occupation This standalone house in Ruwa offers three bedrooms and two bathrooms on a 300 sqm erf. The home opens into a large, light-filled lounge with tiled flooring that runs through to the bedrooms. Natural light falls across the open living area throughout the day. The layout gives the household comfortable space to relax and move around. The p"
+    },
+    {
+      "listing_ref": "RMX-R1001640615",
+      "listing_type": "Rent",
+      "status": "Active",
+      "property_type": "House",
+      "title": "3 Bedroom House To Rent in Helensvale",
+      "suburb": "Helensvale",
+      "region": "Harare",
+      "price_usd": 1200,
+      "price_period": "per month",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "parking": 2,
+      "stand_size_m2": 150,
+      "floor_size_m2": null,
+      "features": [
+        "Borehole",
+        "Solar",
+        "Ensuite",
+        "Solar Geyser",
+        "Laundry"
+      ],
+      "listed_date": "2026-10-29",
+      "agent": {
+        "name": "Hatitye Garaba"
+      },
+      "url": "https://www.remax.co.za/property-to-rent-zimbabwe/harare/harare/helensvale/3-bedroom-house-to-rent-in-helensvale-1001640615",
+      "summary": "Three-Bedroom Cluster Home With Garden in Helensvale This three-bedroom cluster home in Helensvale, Harare, offers practical family living in a fully fenced complex. The open-plan kitchen features dark cabinetry, a white stone-look countertop and a gas hob, flowing into the dining area and lounge. Warm tiled flooring and recessed lighting run through the living spaces, and sliding doors bring in p"
     },
     {
       "listing_ref": "RMX-S1000724265",
@@ -48,6 +343,35 @@
       },
       "url": "https://www.remax.co.za/property-for-sale-zimbabwe/harare/harare/glen-lorne/6-bedroom-house-for-sale-in-glen-lorne-1000724265",
       "summary": "6 Bedroom House For Sale in Glen Lorne"
+    },
+    {
+      "listing_ref": "RMX-S1001640159",
+      "listing_type": "Sale",
+      "status": "Active",
+      "property_type": "House",
+      "title": "3 Bedroom House For Sale in Helensvale",
+      "suburb": "Helensvale",
+      "region": "Harare",
+      "price_usd": 850000,
+      "price_period": null,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "parking": null,
+      "stand_size_m2": 4096,
+      "floor_size_m2": null,
+      "features": [
+        "Borehole",
+        "Solar",
+        "Cottage",
+        "Generator",
+        "Study"
+      ],
+      "listed_date": "2026-10-14",
+      "agent": {
+        "name": "Paradzai Shumba"
+      },
+      "url": "https://www.remax.co.za/property-for-sale-zimbabwe/harare/harare/helensvale/3-bedroom-house-for-sale-in-helensvale-1001640159",
+      "summary": "PROPERTY FOR SALE | BORROWDALE, HARARE Asking Price: US$850,000 Discover this property in the prestigious, mature suburb of Borrowdale, set on a generous 4,096 m stand. Property Features: - 3 bedrooms - 2 lounges - Kitchen -Study - Spacious stand with great potential - Borehole and Tank - Generator -Solar -Gatehouse -3 room cottage -2 room storeroom - Title Deed Available - Good amenities nearby -"
     },
     {
       "listing_ref": "RMX-R1000086870",
@@ -104,65 +428,6 @@
       "summary": "*3-Bedroom House for Rent in Marlborough, Harare* A newly built, 3-bedroom house is available for rent in Marlborough, Harare, for per month. *Features:* - Main bedroom with walk-in closet and full ensuite (shower, tub, sink, and toilet) - Bedroom 2 with fitted wardrobe and ensuite - Guest bedroom with fitted wardrobe - Open-plan lounge and kitchen - Kitchen equipped with: - 4-plate gas stove - El"
     },
     {
-      "listing_ref": "RMX-R77318322",
-      "listing_type": "Rent",
-      "status": "Active",
-      "property_type": "House",
-      "title": "8 Bedroom House To Rent in Greystone Park",
-      "suburb": "Greystone Park",
-      "region": "Harare",
-      "price_usd": 3300,
-      "price_period": "per month",
-      "bedrooms": 8,
-      "bathrooms": 8,
-      "parking": 1,
-      "stand_size_m2": null,
-      "floor_size_m2": null,
-      "features": [
-        "Borehole",
-        "Swimming Pool",
-        "Garage",
-        "Ensuite",
-        "Patio",
-        "Solar Geyser",
-        "Fitted Kitchen",
-        "Pantry",
-        "Scullery"
-      ],
-      "listed_date": "2026-09-07",
-      "agent": {
-        "name": "Paradzai Shumba"
-      },
-      "url": "https://www.remax.co.za/property-to-rent-zimbabwe/harare/harare/greystone-park/8-bedroom-house-to-rent-in-greystone-park-77318322",
-      "summary": "Greystone PARK 8 BEDROOMED HOUSE TO RENT close to Helensvale shops • 7 bedrooms all with Ensuites • All bedrooms with fitted wardrobes • Fitted Kitchen with scullery and pantry • Dining and 2 lounges • Good Borehole and 5000l tank • Solar Back Up • Solar Geysers • Swimming Pool • Quad lockup garage • Well maintained Gardens • Fully Alarmed • Paved driveway • Equivalent deposit Required immediate O"
-    },
-    {
-      "listing_ref": "RMX-S76449057",
-      "listing_type": "Sale",
-      "status": "Active",
-      "property_type": "Apartment / Flat",
-      "title": "3 Bedroom Apartment / Flat For Sale in Greendale",
-      "suburb": "Greendale",
-      "region": "Harare",
-      "price_usd": 200000,
-      "price_period": null,
-      "bedrooms": 3,
-      "bathrooms": 2,
-      "parking": null,
-      "stand_size_m2": null,
-      "floor_size_m2": null,
-      "features": [
-        "Ensuite",
-        "Patio"
-      ],
-      "listed_date": "2026-09-01",
-      "agent": {
-        "name": "Marshlee Musonza"
-      },
-      "url": "https://www.remax.co.za/property-for-sale-zimbabwe/harare/harare/greendale/3-bedroom-apartment-flat-for-sale-in-greendale-76449057",
-      "summary": "Well-Maintained 3-Bedroom Garden Flat in Greendale North This attractive 3-bedroom garden flat offers comfortable living in the established Greendale North suburb of Harare. The property presents an excellent opportunity for families seeking a practical home or investors looking for a reliable residential asset in a sought-after location. The home features three well-proportioned bedrooms with one"
-    },
-    {
       "listing_ref": "RMX-R76456740",
       "listing_type": "Rent",
       "status": "Active",
@@ -191,29 +456,6 @@
       "summary": "Well-positioned commercial property located on a farm in Selous, ideal for warehousing, logistics, manufacturing, or agricultural operations. Property Features: - 5x boreholes reliable water supply with no water challenges -3x Reservoir -3 phase electricity at the warehouse -3 phase electricity at the warehouse -CCTV -plenty of parking space -armed security guards - 6kVA solar power system plus ZE"
     },
     {
-      "listing_ref": "RMX-S76442906",
-      "listing_type": "Sale",
-      "status": "Active",
-      "property_type": "Apartment / Flat",
-      "title": "3 Bedroom Apartment / Flat For Sale in Greendale",
-      "suburb": "Greendale",
-      "region": "Harare",
-      "price_usd": 200000,
-      "price_period": null,
-      "bedrooms": 3,
-      "bathrooms": 2,
-      "parking": null,
-      "stand_size_m2": null,
-      "floor_size_m2": null,
-      "features": [],
-      "listed_date": "2026-08-30",
-      "agent": {
-        "name": "Marshlee Musonza"
-      },
-      "url": "https://www.remax.co.za/property-for-sale-zimbabwe/harare/harare/greendale/3-bedroom-apartment-flat-for-sale-in-greendale-76442906",
-      "summary": "3 Bedroom Apartment / Flat For Sale in Greendale"
-    },
-    {
       "listing_ref": "RMX-R76451740",
       "listing_type": "Rent",
       "status": "Active",
@@ -239,31 +481,6 @@
       },
       "url": "https://www.remax.co.za/property-to-rent-zimbabwe/harare/harare/eastlea/3-bedroom-commercial-property-to-rent-in-eastlea-76451740",
       "summary": "Eastlea Commercial Property to Rent This commercial rental property offers an excellent opportunity for businesses seeking professional office space in a prime Eastlea location. Fronting the prominent Robert Mugabe Road, the property provides strong visibility and accessibility for corporate operations. Available at $2000 per month, it combines functional workspace with premium amenities. The prop"
-    },
-    {
-      "listing_ref": "RMX-S75155224",
-      "listing_type": "Sale",
-      "status": "Active",
-      "property_type": "Vacant Land / Plot",
-      "title": "Vacant Land / Plot in Borrowdale Brooke For Sale",
-      "suburb": "Borrowdale Brooke",
-      "region": "Harare",
-      "price_usd": 930000,
-      "price_period": null,
-      "bedrooms": null,
-      "bathrooms": null,
-      "parking": null,
-      "stand_size_m2": 18800,
-      "floor_size_m2": null,
-      "features": [
-        "Borehole"
-      ],
-      "listed_date": "2026-08-19",
-      "agent": {
-        "name": "Kelly Vera"
-      },
-      "url": "https://www.remax.co.za/property-for-sale-zimbabwe/harare/harare/borrowdale-brooke/-vacant-land-plot-for-sale-in-borrowdale-brooke-75155224",
-      "summary": "Positioned in one of Harare's most prestigious locations, This prime residential stand in Brookeridge Estate is a true sanctuary and offers more than just land. Located in Borrowdale directly opposite the Brooke Golf Estate and measuring 18755 square metres in a secure gated community, this stand is ideal for an executive residence or as an addition to the long term portfolio. It features a sloppi"
     },
     {
       "listing_ref": "RMX-R75197753",
@@ -484,6 +701,29 @@
       },
       "url": "https://www.remax.co.za/property-for-sale-zimbabwe/harare/harare/waterfalls/3-bedroom-house-for-sale-in-waterfalls-66992074",
       "summary": "Nestled in the desirable suburb of Waterfalls, this spacious 3-bedroom home sits on a generous 1,000sqm stand, offering ample space for comfortable family living and future development opportunities. The property features three well-sized bedrooms, including a main en-suite bedroom for added privacy and convenience. A welcoming lounge provides the perfect space for relaxation and entertaining, whi"
+    },
+    {
+      "listing_ref": "RMX-S1001646024",
+      "listing_type": "Sale",
+      "status": "Active",
+      "property_type": "Vacant Land / Plot",
+      "title": "Vacant Land / Plot in Mazowe For Sale",
+      "suburb": "Mazowe",
+      "region": "Mashonaland Central",
+      "price_usd": 36000,
+      "price_period": null,
+      "bedrooms": null,
+      "bathrooms": null,
+      "parking": null,
+      "stand_size_m2": 1200,
+      "floor_size_m2": null,
+      "features": [],
+      "listed_date": "2026-05-31",
+      "agent": {
+        "name": "Marshlee Musonza"
+      },
+      "url": "https://www.remax.co.za/property-for-sale-zimbabwe/mashonaland-central/mazowe/mazowe/-vacant-land-plot-for-sale-in-mazowe-1001646024",
+      "summary": "Mazowe Residential Stand With Sewer Connection and Space to Build This 1200 sqm vacant residential stand is set in Mazowe Town, within a semi-rural landscape. Established residential development fills the surrounding area. The plot offers a practical base for a home in a settled neighbourhood. Its location suits buyers who want space and a quieter setting close to town. The stand sits within a def"
     }
   ]
 }
