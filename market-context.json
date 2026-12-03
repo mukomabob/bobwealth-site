@@ -1,17 +1,22 @@
 {
-  "generated": "2026-12-02T00:34:11Z",
-  "priceDate": "01.12.26",
+  "generated": "2026-12-03T03:15:25Z",
+  "priceDate": "02.12.26",
   "usdZig": {
-    "rate": 26.589,
-    "prevRate": 26.3897,
-    "chgPct": 0.76
+    "rate": 26.5628,
+    "prevRate": 26.589,
+    "chgPct": -0.1
   },
   "gold": {
     "name": "FMW Gold ETF",
-    "price": 0.1098,
-    "chgPct": -0.18
+    "price": 0.1053,
+    "chgPct": -4.1
   },
   "notes": [
+    {
+      "date": "2026-12-01",
+      "sent": "2026-12-02",
+      "title": "Blue chips retreat as VFEX closes lower"
+    },
     {
       "date": "2026-11-30",
       "sent": "2026-12-01",
@@ -81,11 +86,6 @@
       "date": "2026-11-09",
       "sent": "2026-11-10",
       "title": "Notable gains on both markets"
-    },
-    {
-      "date": "2026-11-06",
-      "sent": "2026-11-09",
-      "title": "VFEX ALSI up 2.1%, market cap now US$9bn"
     }
   ]
 }
