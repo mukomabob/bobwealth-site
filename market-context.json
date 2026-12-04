@@ -1,17 +1,22 @@
 {
-  "generated": "2026-12-03T03:15:25Z",
-  "priceDate": "02.12.26",
+  "generated": "2026-12-04T04:52:26Z",
+  "priceDate": "03.12.26",
   "usdZig": {
-    "rate": 26.5628,
-    "prevRate": 26.589,
-    "chgPct": -0.1
+    "rate": 26.5268,
+    "prevRate": 26.5628,
+    "chgPct": -0.14
   },
   "gold": {
     "name": "FMW Gold ETF",
-    "price": 0.1053,
-    "chgPct": -4.1
+    "price": 0.1005,
+    "chgPct": -4.56
   },
   "notes": [
+    {
+      "date": "2026-12-03",
+      "sent": "2026-12-04",
+      "title": "CBZ & TN CyberTech lead on ZSE volumes traded"
+    },
     {
       "date": "2026-12-01",
       "sent": "2026-12-02",
@@ -81,11 +86,6 @@
       "date": "2026-11-10",
       "sent": "2026-11-11",
       "title": "VFEX slips due to selling pressure on blue chips"
-    },
-    {
-      "date": "2026-11-09",
-      "sent": "2026-11-10",
-      "title": "Notable gains on both markets"
     }
   ]
 }
