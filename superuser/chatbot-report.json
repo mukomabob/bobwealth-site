@@ -1,23 +1,42 @@
 {
- "generated_at": "2026-12-03T04:28:03+00:00",
- "status": "ok",
+ "generated_at": "2026-12-04T05:39:10+00:00",
+ "status": "attention",
  "log_available": true,
  "last_24h": {
-  "questions": 0,
-  "sessions": 0,
+  "questions": 3,
+  "sessions": 1,
   "rate_limited": 0,
-  "answered": 0,
-  "answered_ok_pct": null,
-  "weak_answers": 0,
-  "outcomes": {},
-  "answer_models": {},
-  "sql_models": {},
+  "answered": 1,
+  "answered_ok_pct": 33.3,
+  "weak_answers": 2,
+  "outcomes": {
+   "not_answerable": 2,
+   "ok": 1
+  },
+  "answer_models": {
+   "caimex": 1
+  },
+  "sql_models": {
+   "caimex": 3
+  },
   "web_searches": 0,
-  "latency_p50_ms": null,
-  "latency_p95_ms": null,
-  "top_counters": [],
-  "countries": [],
-  "devices": {},
+  "latency_p50_ms": 17355,
+  "latency_p95_ms": 17355,
+  "top_counters": [
+   {
+    "name": "Simbisa",
+    "count": 1
+   }
+  ],
+  "countries": [
+   {
+    "name": "ZW",
+    "count": 3
+   }
+  ],
+  "devices": {
+   "desktop": 3
+  },
   "hours_harare": [
    0,
    0,
@@ -37,42 +56,50 @@
    0,
    0,
    0,
-   0,
+   3,
    0,
    0,
    0,
    0,
    0
   ],
-  "est_caimex_spend_usd": 0.0,
+  "est_caimex_spend_usd": 0.0013,
   "caimex_errors": []
  },
  "last_7d": {
-  "questions": 1,
-  "sessions": 1,
+  "questions": 4,
+  "sessions": 2,
   "rate_limited": 0,
-  "answered": 0,
-  "answered_ok_pct": 0.0,
-  "weak_answers": 1,
+  "answered": 1,
+  "answered_ok_pct": 25.0,
+  "weak_answers": 3,
   "outcomes": {
-   "not_answerable": 1
+   "not_answerable": 3,
+   "ok": 1
   },
-  "answer_models": {},
-  "sql_models": {
+  "answer_models": {
    "caimex": 1
   },
+  "sql_models": {
+   "caimex": 4
+  },
   "web_searches": 0,
-  "latency_p50_ms": null,
-  "latency_p95_ms": null,
-  "top_counters": [],
-  "countries": [
+  "latency_p50_ms": 17355,
+  "latency_p95_ms": 17355,
+  "top_counters": [
    {
-    "name": "ZW",
+    "name": "Simbisa",
     "count": 1
    }
   ],
+  "countries": [
+   {
+    "name": "ZW",
+    "count": 4
+   }
+  ],
   "devices": {
-   "desktop": 1
+   "desktop": 4
   },
   "hours_harare": [
    0,
@@ -93,20 +120,31 @@
    1,
    0,
    0,
-   0,
+   3,
    0,
    0,
    0,
    0,
    0
   ],
-  "est_caimex_spend_usd": 0.0,
+  "est_caimex_spend_usd": 0.0013,
   "caimex_errors": []
  },
- "problems": [],
- "weak_topics": [],
- "fixes": [],
- "review_model": null,
+ "problems": [
+  "The chatbot refused 2 questions as outside its data."
+ ],
+ "weak_topics": [
+  {
+   "topic": "Off-topic personal messages",
+   "count": 2
+  }
+ ],
+ "fixes": [
+  "Add a scope check before SQL. For off-topic questions, give a short reply and ask for a ZSE or VFEX question.",
+  "Add a refusal template that lists the supported data: prices, corporate actions, predictions and model track record.",
+  "Add off-topic test questions to the test set. Check that the chatbot does not run SQL on them."
+ ],
+ "review_model": "Caimex2/deepseek-ai/DeepSeek-V4-Flash",
  "review_error": null,
  "workflows": [
   {
@@ -118,10 +156,10 @@
   {
    "name": "Daily FBC prices",
    "conclusion": "success",
-   "at": "2026-12-03T03:17:14Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/47026138711"
+   "at": "2026-12-04T04:53:54Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/47269667283"
   }
  ],
- "latest_price_date": "2026-12-02",
+ "latest_price_date": "2026-12-03",
  "notes": "Anonymous data only. Questions are kept 30 days in D1 and are never published here."
 }
