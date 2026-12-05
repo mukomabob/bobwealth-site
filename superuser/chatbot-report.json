@@ -1,8 +1,53 @@
 {
- "generated_at": "2026-12-04T05:39:10+00:00",
- "status": "attention",
+ "generated_at": "2026-12-05T13:55:09+00:00",
+ "status": "ok",
  "log_available": true,
  "last_24h": {
+  "questions": 0,
+  "sessions": 0,
+  "rate_limited": 0,
+  "answered": 0,
+  "answered_ok_pct": null,
+  "weak_answers": 0,
+  "outcomes": {},
+  "answer_models": {},
+  "sql_models": {},
+  "web_searches": 0,
+  "latency_p50_ms": null,
+  "latency_p95_ms": null,
+  "top_counters": [],
+  "countries": [],
+  "devices": {},
+  "hours_harare": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "est_caimex_spend_usd": 0.0,
+  "caimex_errors": []
+ },
+ "last_7d": {
   "questions": 3,
   "sessions": 1,
   "rate_limited": 0,
@@ -66,85 +111,10 @@
   "est_caimex_spend_usd": 0.0013,
   "caimex_errors": []
  },
- "last_7d": {
-  "questions": 4,
-  "sessions": 2,
-  "rate_limited": 0,
-  "answered": 1,
-  "answered_ok_pct": 25.0,
-  "weak_answers": 3,
-  "outcomes": {
-   "not_answerable": 3,
-   "ok": 1
-  },
-  "answer_models": {
-   "caimex": 1
-  },
-  "sql_models": {
-   "caimex": 4
-  },
-  "web_searches": 0,
-  "latency_p50_ms": 17355,
-  "latency_p95_ms": 17355,
-  "top_counters": [
-   {
-    "name": "Simbisa",
-    "count": 1
-   }
-  ],
-  "countries": [
-   {
-    "name": "ZW",
-    "count": 4
-   }
-  ],
-  "devices": {
-   "desktop": 4
-  },
-  "hours_harare": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   1,
-   0,
-   0,
-   3,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "est_caimex_spend_usd": 0.0013,
-  "caimex_errors": []
- },
- "problems": [
-  "The chatbot refused 2 questions as outside its data."
- ],
- "weak_topics": [
-  {
-   "topic": "Off-topic personal messages",
-   "count": 2
-  }
- ],
- "fixes": [
-  "Add a scope check before SQL. For off-topic questions, give a short reply and ask for a ZSE or VFEX question.",
-  "Add a refusal template that lists the supported data: prices, corporate actions, predictions and model track record.",
-  "Add off-topic test questions to the test set. Check that the chatbot does not run SQL on them."
- ],
- "review_model": "Caimex2/deepseek-ai/DeepSeek-V4-Flash",
+ "problems": [],
+ "weak_topics": [],
+ "fixes": [],
+ "review_model": null,
  "review_error": null,
  "workflows": [
   {
@@ -156,10 +126,10 @@
   {
    "name": "Daily FBC prices",
    "conclusion": "success",
-   "at": "2026-12-04T04:53:54Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/47269667283"
+   "at": "2026-12-04T21:47:25Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/47431860182"
   }
  ],
- "latest_price_date": "2026-12-03",
+ "latest_price_date": "2026-12-04",
  "notes": "Anonymous data only. Questions are kept 30 days in D1 and are never published here."
 }
