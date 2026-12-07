@@ -1,23 +1,37 @@
 {
- "generated_at": "2026-12-06T14:03:41+00:00",
- "status": "ok",
+ "generated_at": "2026-12-07T16:30:44+00:00",
+ "status": "attention",
  "log_available": true,
  "last_24h": {
-  "questions": 0,
-  "sessions": 0,
+  "questions": 2,
+  "sessions": 2,
   "rate_limited": 0,
-  "answered": 0,
-  "answered_ok_pct": null,
-  "weak_answers": 0,
-  "outcomes": {},
-  "answer_models": {},
-  "sql_models": {},
+  "answered": 1,
+  "answered_ok_pct": 0.0,
+  "weak_answers": 2,
+  "outcomes": {
+   "not_answerable": 1,
+   "empty": 1
+  },
+  "answer_models": {
+   "caimex": 1
+  },
+  "sql_models": {
+   "caimex": 2
+  },
   "web_searches": 0,
-  "latency_p50_ms": null,
-  "latency_p95_ms": null,
+  "latency_p50_ms": 5247,
+  "latency_p95_ms": 5247,
   "top_counters": [],
-  "countries": [],
-  "devices": {},
+  "countries": [
+   {
+    "name": "ZW",
+    "count": 2
+   }
+  ],
+  "devices": {
+   "mobile": 2
+  },
   "hours_harare": [
    0,
    0,
@@ -37,35 +51,36 @@
    0,
    0,
    0,
-   0,
+   2,
    0,
    0,
    0,
    0,
    0
   ],
-  "est_caimex_spend_usd": 0.0,
+  "est_caimex_spend_usd": 0.0013,
   "caimex_errors": []
  },
  "last_7d": {
-  "questions": 3,
-  "sessions": 1,
+  "questions": 5,
+  "sessions": 3,
   "rate_limited": 0,
-  "answered": 1,
-  "answered_ok_pct": 33.3,
-  "weak_answers": 2,
+  "answered": 2,
+  "answered_ok_pct": 20.0,
+  "weak_answers": 4,
   "outcomes": {
-   "not_answerable": 2,
-   "ok": 1
+   "not_answerable": 3,
+   "ok": 1,
+   "empty": 1
   },
   "answer_models": {
-   "caimex": 1
+   "caimex": 2
   },
   "sql_models": {
-   "caimex": 3
+   "caimex": 5
   },
   "web_searches": 0,
-  "latency_p50_ms": 17355,
+  "latency_p50_ms": 5247,
   "latency_p95_ms": 17355,
   "top_counters": [
    {
@@ -76,11 +91,12 @@
   "countries": [
    {
     "name": "ZW",
-    "count": 3
+    "count": 5
    }
   ],
   "devices": {
-   "desktop": 3
+   "desktop": 3,
+   "mobile": 2
   },
   "hours_harare": [
    0,
@@ -101,20 +117,22 @@
    0,
    0,
    0,
-   3,
+   5,
    0,
    0,
    0,
    0,
    0
   ],
-  "est_caimex_spend_usd": 0.0013,
+  "est_caimex_spend_usd": 0.0026,
   "caimex_errors": []
  },
- "problems": [],
+ "problems": [
+  "The chatbot refused 1 question as outside its data."
+ ],
  "weak_topics": [],
  "fixes": [],
- "review_model": null,
+ "review_model": "Caimex2/deepseek-ai/DeepSeek-V4-Flash",
  "review_error": null,
  "workflows": [
   {
@@ -126,10 +144,10 @@
   {
    "name": "Daily FBC prices",
    "conclusion": "success",
-   "at": "2026-12-04T21:47:25Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/47431860182"
+   "at": "2026-12-07T14:22:44Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/47840692210"
   }
  ],
- "latest_price_date": "2026-12-04",
+ "latest_price_date": "2026-12-07",
  "notes": "Anonymous data only. Questions are kept 30 days in D1 and are never published here."
 }

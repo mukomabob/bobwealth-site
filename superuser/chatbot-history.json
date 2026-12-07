@@ -258,5 +258,15 @@
   "searches": 0,
   "p95_ms": null,
   "problems": 0
+ },
+ {
+  "date": "2026-12-07",
+  "questions": 2,
+  "sessions": 2,
+  "weak": 2,
+  "fallback": 0,
+  "searches": 0,
+  "p95_ms": 5247,
+  "problems": 1
  }
 ]
