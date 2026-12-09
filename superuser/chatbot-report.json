@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T16:04:32+00:00",
+ "generated_at": "2026-12-09T18:34:30+00:00",
  "status": "ok",
  "log_available": true,
  "last_24h": {
@@ -128,8 +128,8 @@
   {
    "name": "Daily FBC prices",
    "conclusion": "success",
-   "at": "2026-12-08T14:59:58Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/48087748768"
+   "at": "2026-12-09T17:28:31Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/48361736747"
   }
  ],
  "latest_price_date": "2026-12-08",
