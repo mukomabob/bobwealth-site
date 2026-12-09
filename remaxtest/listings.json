@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T22:36:39.880Z",
+  "generated": "2026-12-09T17:54:42.760Z",
   "source": "https://www.remax.co.za (Zimbabwe listings)",
   "note": "Synced daily from remax.co.za by .github/workflows/remax-sync.yml",
   "listings": [
@@ -23,6 +23,32 @@
       "agent": null,
       "url": "https://www.remax.co.za/property-for-sale-zimbabwe/harare/harare/borrowdale-brooke/-vacant-land-plot-for-sale-in-borrowdale-brooke-75155224",
       "summary": ""
+    },
+    {
+      "listing_ref": "RMX-S1001649621",
+      "listing_type": "Sale",
+      "status": "Active",
+      "property_type": "House",
+      "title": "3 Bedroom House For Sale in Ruwa",
+      "suburb": "Ruwa",
+      "region": "Mashonaland East",
+      "price_usd": 85000,
+      "price_period": null,
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "parking": null,
+      "stand_size_m2": 326,
+      "floor_size_m2": null,
+      "features": [
+        "Ensuite",
+        "Fitted Kitchen"
+      ],
+      "listed_date": "2026-12-08",
+      "agent": {
+        "name": "Paradzai Shumba"
+      },
+      "url": "https://www.remax.co.za/property-for-sale-zimbabwe/mashonaland-east/ruwa/ruwa/3-bedroom-house-for-sale-in-ruwa-1001649621",
+      "summary": "Three-Bedroom Family Home on a Corner Stand in Ruwa This family home in Springvale Park, Ruwa, sits on a corner stand of 326 square metres. The property offers a practical layout for comfortable family living. Its fitted kitchen opens onto a spacious lounge cum dining area that suits everyday life and entertaining. The main bedroom enjoys its own ensuite bathroom, while a shared family bathroom se"
     },
     {
       "listing_ref": "RMX-S1001645741",
