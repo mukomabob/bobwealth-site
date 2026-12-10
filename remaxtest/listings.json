@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09T17:54:42.760Z",
+  "generated": "2026-12-10T19:39:22.967Z",
   "source": "https://www.remax.co.za (Zimbabwe listings)",
   "note": "Synced daily from remax.co.za by .github/workflows/remax-sync.yml",
   "listings": [
@@ -23,6 +23,29 @@
       "agent": null,
       "url": "https://www.remax.co.za/property-for-sale-zimbabwe/harare/harare/borrowdale-brooke/-vacant-land-plot-for-sale-in-borrowdale-brooke-75155224",
       "summary": ""
+    },
+    {
+      "listing_ref": "RMX-S1001649798",
+      "listing_type": "Sale",
+      "status": "Active",
+      "property_type": "Vacant Land / Plot",
+      "title": "Vacant Land / Plot in Borrowdale For Sale",
+      "suburb": "Borrowdale",
+      "region": "Harare",
+      "price_usd": 510000,
+      "price_period": null,
+      "bedrooms": null,
+      "bathrooms": null,
+      "parking": null,
+      "stand_size_m2": 4900,
+      "floor_size_m2": null,
+      "features": [],
+      "listed_date": "2026-12-09",
+      "agent": {
+        "name": "Paradzai Shumba"
+      },
+      "url": "https://www.remax.co.za/property-for-sale-zimbabwe/harare/harare/borrowdale/-vacant-land-plot-for-sale-in-borrowdale-1001649798",
+      "summary": "PRIME SUBDIVISION LAND FOR SALE BORROWDALE, HARARE An excellent opportunity to acquire a substantial piece of land in the prestigious Borrowdale area, conveniently located off William Pollet Drive. Property Details: - Land Size: 4,900 sqm - Asking Price: USD 510,000 - Title: Clean Title Deed - Location: Off William Pollet Drive, Borrowdale - Natural Features: Beautiful indigenous trees. Investment"
     },
     {
       "listing_ref": "RMX-S1001649621",
