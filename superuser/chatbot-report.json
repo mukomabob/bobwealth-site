@@ -1,23 +1,69 @@
 {
- "generated_at": "2026-12-09T18:34:30+00:00",
+ "generated_at": "2026-12-10T20:26:03+00:00",
  "status": "ok",
  "log_available": true,
  "last_24h": {
-  "questions": 0,
-  "sessions": 0,
+  "questions": 1,
+  "sessions": 1,
   "rate_limited": 0,
-  "answered": 0,
-  "answered_ok_pct": null,
+  "answered": 1,
+  "answered_ok_pct": 100.0,
   "weak_answers": 0,
-  "outcomes": {},
-  "answer_models": {},
-  "sql_models": {},
+  "outcomes": {
+   "ok": 1
+  },
+  "answer_models": {
+   "caimex": 1
+  },
+  "sql_models": {
+   "caimex": 1
+  },
   "web_searches": 0,
-  "latency_p50_ms": null,
-  "latency_p95_ms": null,
-  "top_counters": [],
-  "countries": [],
-  "devices": {},
+  "latency_p50_ms": 10870,
+  "latency_p95_ms": 10870,
+  "top_counters": [
+   {
+    "name": "Kavango Resources Plc",
+    "count": 1
+   },
+   {
+    "name": "Dairibord",
+    "count": 1
+   },
+   {
+    "name": "Tigere Reit",
+    "count": 1
+   },
+   {
+    "name": "Hippo",
+    "count": 1
+   },
+   {
+    "name": "Pfuma REIT",
+    "count": 1
+   },
+   {
+    "name": "Caledonia",
+    "count": 1
+   },
+   {
+    "name": "Afdis",
+    "count": 1
+   },
+   {
+    "name": "ART",
+    "count": 1
+   }
+  ],
+  "countries": [
+   {
+    "name": "ZW",
+    "count": 1
+   }
+  ],
+  "devices": {
+   "desktop": 1
+  },
   "hours_harare": [
    0,
    0,
@@ -36,7 +82,7 @@
    0,
    0,
    0,
-   0,
+   1,
    0,
    0,
    0,
@@ -44,45 +90,73 @@
    0,
    0
   ],
-  "est_caimex_spend_usd": 0.0,
+  "est_caimex_spend_usd": 0.0013,
   "caimex_errors": []
  },
  "last_7d": {
-  "questions": 5,
+  "questions": 3,
   "sessions": 3,
   "rate_limited": 0,
   "answered": 2,
-  "answered_ok_pct": 20.0,
-  "weak_answers": 4,
+  "answered_ok_pct": 33.3,
+  "weak_answers": 2,
   "outcomes": {
-   "not_answerable": 3,
-   "ok": 1,
-   "empty": 1
+   "not_answerable": 1,
+   "empty": 1,
+   "ok": 1
   },
   "answer_models": {
    "caimex": 2
   },
   "sql_models": {
-   "caimex": 5
+   "caimex": 3
   },
   "web_searches": 0,
   "latency_p50_ms": 5247,
-  "latency_p95_ms": 17355,
+  "latency_p95_ms": 10870,
   "top_counters": [
    {
-    "name": "Simbisa",
+    "name": "Kavango Resources Plc",
+    "count": 1
+   },
+   {
+    "name": "Dairibord",
+    "count": 1
+   },
+   {
+    "name": "Tigere Reit",
+    "count": 1
+   },
+   {
+    "name": "Hippo",
+    "count": 1
+   },
+   {
+    "name": "Pfuma REIT",
+    "count": 1
+   },
+   {
+    "name": "Caledonia",
+    "count": 1
+   },
+   {
+    "name": "Afdis",
+    "count": 1
+   },
+   {
+    "name": "ART",
     "count": 1
    }
   ],
   "countries": [
    {
     "name": "ZW",
-    "count": 5
+    "count": 3
    }
   ],
   "devices": {
-   "desktop": 3,
-   "mobile": 2
+   "mobile": 2,
+   "desktop": 1
   },
   "hours_harare": [
    0,
@@ -102,8 +176,8 @@
    0,
    0,
    0,
-   0,
-   5,
+   1,
+   2,
    0,
    0,
    0,
@@ -122,14 +196,14 @@
   {
    "name": "Deploy chatbot",
    "conclusion": "success",
-   "at": "2026-11-12T10:53:35Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/43204220150"
+   "at": "2026-12-10T15:28:48Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/48580631004"
   },
   {
    "name": "Daily FBC prices",
    "conclusion": "success",
-   "at": "2026-12-09T17:28:31Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/48361736747"
+   "at": "2026-12-10T07:12:22Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/48493499693"
   }
  ],
  "latest_price_date": "2026-12-08",
