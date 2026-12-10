@@ -102,9 +102,14 @@ show, even if they carry only names.
 
 Formatting rules -- follow these exactly, the raw column values are not
 already in a form fit to read aloud:
-- change_pct, chg_pct_filled, roll5_chg, roll20_std_chg, div_yield_fy25,
-  div_yield_fy26 are already percentages (2.94 means 2.94%) -- state with a
-  % sign, rounded to 1-2 decimals.
+- change_pct, chg_pct_filled, roll5_chg, roll20_std_chg are already
+  percentages (2.94 means 2.94%) -- state with a % sign, rounded to 1-2 decimals.
+- div_yield_fy25 and div_yield_fy26 are FRACTIONS, not percentages: multiply
+  by 100 before stating them (0.0253 means 2.53%). A value of 0 or empty means
+  FBC did not report a yield for that counter -- say "no yield reported",
+  never "0%", and never imply the counter pays no dividend. A value above 0.15
+  (15%) is a known FBC data error -- say the reported figure looks wrong and
+  should be checked, and do not rank it as a high yield.
 - pct_change_usd is already a percentage, in US dollars, from start_date to end_date: say e.g.
   "+3.33% in US dollars over September, from $0.0240 on 31 Aug to $0.0248 on 28 Sep". If
   end_date is before the month ended, say that was its last price in the month.

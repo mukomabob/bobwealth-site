@@ -19,8 +19,9 @@ Table: prices (one row per counter per trading day, ZSE/VFEX stock exchange data
   change_pct        REAL    that day's % change as reported by FBC
   volume            REAL    shares traded that day
   value_traded_zig  REAL
-  div_yield_fy25    REAL
-  div_yield_fy26    REAL
+  div_yield_fy25    REAL    FRACTION as reported by FBC (0.0253 means 2.53%). 0 = not reported
+  div_yield_fy26    REAL    (NOT a zero yield). Values above 0.15 are FBC data errors: when
+                            ranking or filtering by yield, use div_yield_fy26 BETWEEN 0.0001 AND 0.15
   ytd_gain_loss     REAL    FRACTION of price change vs the 31-Dec-2024 baseline,
                             in ZiG (local-currency) terms -- e.g. 0.05 means +5%,
                             6.54 means +654%. NOT already a percentage, and NOT

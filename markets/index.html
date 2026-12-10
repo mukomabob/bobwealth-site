@@ -1004,7 +1004,7 @@ function renderScreener() {
       <td>${r.val>0?fZ(r.val):'<span class="nc">—</span>'}</td>
       <td class="am">${fM(r.mktCapIBR)}</td>
       <td class="${pC(r.ytd)}">${(r.ytd*100).toFixed(1)}%</td>
-      <td>${r.divYield>0?(r.divYield*100).toFixed(2)+'%':'<span class="nc">—</span>'}</td>
+      <td>${r.divYield>0.15?'<span class="nc" title="FBC value looks wrong (above 15%) - check">check</span>':(r.divYield>0?(r.divYield*100).toFixed(2)+'%':'<span class="nc" title="No yield reported by FBC">—</span>')}</td>
       <td>${Q_SCORE_CELL(liq)}</td>
       <td>${VOL_CELL(r)}</td>
       <td class="nc">${LIQ_DTL(liq.dtl)}</td>
