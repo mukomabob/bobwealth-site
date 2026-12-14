@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T19:37:34+00:00",
+ "generated_at": "2026-12-14T21:50:09+00:00",
  "status": "attention",
  "log_available": true,
  "last_24h": {
@@ -140,13 +140,13 @@
   "caimex_errors": []
  },
  "problems": [
-  "The newest price data is from 2026-12-08, 5 days ago. Check the daily FBC workflow."
+  "The newest price data is from 2026-12-08, 6 days ago. Check the daily FBC workflow."
  ],
  "weak_topics": [],
  "fixes": [
-  "Add an answer rule: when the newest price date is older than the last trading day, the answer must state that the data is stale.",
-  "Check the daily FBC price workflow. Confirm that the load ran on 9, 10 and 11 December 2026.",
-  "Add a monitor alert: fire when the newest price date is more than one trading day old."
+  "Add a SQL prompt rule. The query must also return MAX(price_date) from prices. The answer must show this date.",
+  "Add an answer rule. Warn when the newest price date is older than the last trading day. State the data date first.",
+  "Add a settings alert. The daily FBC workflow must send a failure alert when prices are over one trading day old."
  ],
  "review_model": "Caimex2/deepseek-ai/DeepSeek-V4-Flash",
  "review_error": null,
@@ -160,8 +160,8 @@
   {
    "name": "Daily FBC prices",
    "conclusion": "success",
-   "at": "2026-12-11T20:15:18Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/48866657140"
+   "at": "2026-12-14T20:08:11Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/49380883877"
   }
  ],
  "latest_price_date": "2026-12-08",
