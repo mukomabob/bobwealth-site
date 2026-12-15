@@ -1,15 +1,15 @@
 {
-  "generated": "2026-12-09T17:27:44Z",
-  "priceDate": "08.12.26",
+  "generated": "2026-12-15T23:54:57Z",
+  "priceDate": "15.12.26",
   "usdZig": {
-    "rate": 26.5594,
-    "prevRate": 26.5822,
-    "chgPct": -0.09
+    "rate": 26.4134,
+    "prevRate": 26.5594,
+    "chgPct": -0.55
   },
   "gold": {
     "name": "FMW Gold ETF",
-    "price": 0.1035,
-    "chgPct": 2.27
+    "price": 0.1005,
+    "chgPct": 0.0
   },
   "notes": [
     {
