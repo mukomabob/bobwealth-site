@@ -1,25 +1,38 @@
 {
- "generated_at": "2026-12-14T21:50:09+00:00",
- "status": "attention",
+ "generated_at": "2026-12-16T00:50:08+00:00",
+ "status": "ok",
  "log_available": true,
  "last_24h": {
-  "questions": 0,
-  "sessions": 0,
+  "questions": 1,
+  "sessions": 1,
   "rate_limited": 0,
-  "answered": 0,
-  "answered_ok_pct": null,
-  "weak_answers": 0,
-  "outcomes": {},
-  "answer_models": {},
-  "sql_models": {},
+  "answered": 1,
+  "answered_ok_pct": 0.0,
+  "weak_answers": 1,
+  "outcomes": {
+   "empty": 1
+  },
+  "answer_models": {
+   "caimex": 1
+  },
+  "sql_models": {
+   "caimex": 1
+  },
   "web_searches": 0,
-  "latency_p50_ms": null,
-  "latency_p95_ms": null,
+  "latency_p50_ms": 6385,
+  "latency_p95_ms": 6385,
   "top_counters": [],
-  "countries": [],
-  "devices": {},
+  "countries": [
+   {
+    "name": "ZW",
+    "count": 1
+   }
+  ],
+  "devices": {
+   "mobile": 1
+  },
   "hours_harare": [
-   0,
+   1,
    0,
    0,
    0,
@@ -44,27 +57,28 @@
    0,
    0
   ],
-  "est_caimex_spend_usd": 0.0,
+  "est_caimex_spend_usd": 0.0013,
   "caimex_errors": []
  },
  "last_7d": {
-  "questions": 2,
-  "sessions": 2,
+  "questions": 3,
+  "sessions": 3,
   "rate_limited": 0,
-  "answered": 2,
-  "answered_ok_pct": 100.0,
-  "weak_answers": 0,
+  "answered": 3,
+  "answered_ok_pct": 66.7,
+  "weak_answers": 1,
   "outcomes": {
-   "ok": 2
+   "ok": 2,
+   "empty": 1
   },
   "answer_models": {
-   "caimex": 2
+   "caimex": 3
   },
   "sql_models": {
-   "caimex": 2
+   "caimex": 3
   },
   "web_searches": 0,
-  "latency_p50_ms": 5680,
+  "latency_p50_ms": 6385,
   "latency_p95_ms": 10870,
   "top_counters": [
    {
@@ -103,15 +117,15 @@
   "countries": [
    {
     "name": "ZW",
-    "count": 2
+    "count": 3
    }
   ],
   "devices": {
    "desktop": 1,
-   "mobile": 1
+   "mobile": 2
   },
   "hours_harare": [
-   0,
+   1,
    0,
    0,
    0,
@@ -136,17 +150,20 @@
    0,
    0
   ],
-  "est_caimex_spend_usd": 0.0026,
+  "est_caimex_spend_usd": 0.0039,
   "caimex_errors": []
  },
- "problems": [
-  "The newest price data is from 2026-12-08, 6 days ago. Check the daily FBC workflow."
+ "problems": [],
+ "weak_topics": [
+  {
+   "topic": "Short or incomplete ticker symbol inputs",
+   "count": 1
+  }
  ],
- "weak_topics": [],
  "fixes": [
-  "Add a SQL prompt rule. The query must also return MAX(price_date) from prices. The answer must show this date.",
-  "Add an answer rule. Warn when the newest price date is older than the last trading day. State the data date first.",
-  "Add a settings alert. The daily FBC workflow must send a failure alert when prices are over one trading day old."
+  "Add a SQL prompt rule: map short inputs to a ticker in the symbol list before you write the query.",
+  "Add an answer rule: ask one short clarifying question when the input is a code with no clear company or metric.",
+  "Add a ticker alias list to settings. Include ZSE and VFEX symbols and common short forms."
  ],
  "review_model": "Caimex2/deepseek-ai/DeepSeek-V4-Flash",
  "review_error": null,
@@ -160,10 +177,10 @@
   {
    "name": "Daily FBC prices",
    "conclusion": "success",
-   "at": "2026-12-14T20:08:11Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/49380883877"
+   "at": "2026-12-15T23:56:29Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/49678321163"
   }
  ],
- "latest_price_date": "2026-12-08",
+ "latest_price_date": "2026-12-15",
  "notes": "Anonymous data only. Questions are kept 30 days in D1 and are never published here."
 }
