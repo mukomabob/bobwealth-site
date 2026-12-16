@@ -341,9 +341,9 @@
  },
  {
   "date": "2026-12-16",
-  "questions": 4,
-  "sessions": 2,
-  "weak": 1,
+  "questions": 7,
+  "sessions": 3,
+  "weak": 3,
   "fallback": 1,
   "searches": 0,
   "p95_ms": 32447,

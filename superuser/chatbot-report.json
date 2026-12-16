@@ -1,24 +1,26 @@
 {
- "generated_at": "2026-12-16T10:52:03+00:00",
+ "generated_at": "2026-12-16T15:42:25+00:00",
  "status": "attention",
  "log_available": true,
  "last_24h": {
-  "questions": 4,
-  "sessions": 2,
+  "questions": 7,
+  "sessions": 3,
   "rate_limited": 0,
-  "answered": 4,
-  "answered_ok_pct": 75.0,
-  "weak_answers": 1,
+  "answered": 5,
+  "answered_ok_pct": 57.1,
+  "weak_answers": 3,
   "outcomes": {
    "empty": 1,
-   "ok": 3
+   "ok": 4,
+   "not_answerable": 2
   },
   "answer_models": {
-   "caimex": 3,
+   "caimex": 4,
    "workers_ai": 1
   },
   "sql_models": {
-   "caimex": 4
+   "caimex": 6,
+   "workers_ai": 1
   },
   "web_searches": 0,
   "latency_p50_ms": 17637,
@@ -26,18 +28,34 @@
   "top_counters": [
    {
     "name": "Axia",
-    "count": 3
+    "count": 4
+   },
+   {
+    "name": "Tn Cybertech Investments Holdings Limited",
+    "count": 1
+   },
+   {
+    "name": "CBZ",
+    "count": 1
+   },
+   {
+    "name": "First Capital Bank Limited",
+    "count": 1
+   },
+   {
+    "name": "BAT",
+    "count": 1
    }
   ],
   "countries": [
    {
     "name": "ZW",
-    "count": 4
+    "count": 7
    }
   ],
   "devices": {
    "mobile": 1,
-   "desktop": 3
+   "desktop": 6
   },
   "hours_harare": [
    1,
@@ -53,7 +71,7 @@
    0,
    0,
    3,
-   0,
+   3,
    0,
    0,
    0,
@@ -65,7 +83,7 @@
    0,
    0
   ],
-  "est_caimex_spend_usd": 0.0039,
+  "est_caimex_spend_usd": 0.0052,
   "caimex_errors": [
    {
     "name": "answer: timeout after 25 s",
@@ -74,30 +92,32 @@
   ]
  },
  "last_7d": {
-  "questions": 6,
-  "sessions": 4,
+  "questions": 9,
+  "sessions": 5,
   "rate_limited": 0,
-  "answered": 6,
-  "answered_ok_pct": 83.3,
-  "weak_answers": 1,
+  "answered": 7,
+  "answered_ok_pct": 66.7,
+  "weak_answers": 3,
   "outcomes": {
-   "ok": 5,
-   "empty": 1
+   "ok": 6,
+   "empty": 1,
+   "not_answerable": 2
   },
   "answer_models": {
-   "caimex": 5,
+   "caimex": 6,
    "workers_ai": 1
   },
   "sql_models": {
-   "caimex": 6
+   "caimex": 8,
+   "workers_ai": 1
   },
   "web_searches": 0,
-  "latency_p50_ms": 10870,
+  "latency_p50_ms": 11480,
   "latency_p95_ms": 32447,
   "top_counters": [
    {
     "name": "Axia",
-    "count": 4
+    "count": 5
    },
    {
     "name": "Kavango Resources Plc",
@@ -131,11 +151,11 @@
   "countries": [
    {
     "name": "ZW",
-    "count": 6
+    "count": 9
    }
   ],
   "devices": {
-   "desktop": 4,
+   "desktop": 7,
    "mobile": 2
   },
   "hours_harare": [
@@ -152,7 +172,7 @@
    0,
    0,
    3,
-   0,
+   3,
    0,
    0,
    1,
@@ -164,7 +184,7 @@
    0,
    0
   ],
-  "est_caimex_spend_usd": 0.0065,
+  "est_caimex_spend_usd": 0.0078,
   "caimex_errors": [
    {
     "name": "answer: timeout after 25 s",
@@ -173,28 +193,41 @@
   ]
  },
  "problems": [
-  "The free fallback model wrote 1 of 4 answers. Caimex failed for these. Check the Caimex balance and status.",
   "Caimex failed 1 time. The most common reason: answer: timeout after 25 s.",
+  "The chatbot refused 2 questions as outside its data.",
   "Answers are slow. 95% of answers took up to 32.4 seconds."
  ],
- "weak_topics": [],
- "fixes": [],
+ "weak_topics": [
+  {
+   "topic": "Greeting or non-question input",
+   "count": 2
+  },
+  {
+   "topic": "Vague request to summarize without a subject",
+   "count": 1
+  }
+ ],
+ "fixes": [
+  "Set a SQL timeout of 20 seconds and cap the result to 500 rows. Return a short error message when a query times out. This fixes the slow answers and the timeouts.",
+  "Add an answer rule: if the question has no market subject, ask one short clarifying question. Do not run SQL for greetings.",
+  "List the allowed subjects and the data coverage dates in the SQL prompt. This stops false refusals of questions that the data can answer."
+ ],
  "review_model": "Caimex2/deepseek-ai/DeepSeek-V4-Flash",
  "review_error": null,
  "workflows": [
   {
    "name": "Deploy chatbot",
    "conclusion": "success",
-   "at": "2026-12-16T10:42:16Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/49777581283"
+   "at": "2026-12-16T10:56:23Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/49780050181"
   },
   {
    "name": "Daily FBC prices",
    "conclusion": "success",
-   "at": "2026-12-15T23:56:29Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/49678321163"
+   "at": "2026-12-16T14:58:22Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/49825996266"
   }
  ],
- "latest_price_date": "2026-12-15",
+ "latest_price_date": "2026-12-16",
  "notes": "Anonymous data only. Questions are kept 30 days in D1 and are never published here."
 }
