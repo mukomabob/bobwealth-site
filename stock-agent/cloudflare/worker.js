@@ -51,7 +51,7 @@ const CLAUDE_SEARCH_MODEL = "claude-haiku-4-5";
 // big move worth explaining.
 const BIG_DAY_MOVE_PCT = 20;
 const BIG_PERIOD_MOVE_PCT = 40;
-const WHY_RE = /\b(why|reason|cause|caused|what happened|news|announce\w*|split|dividend)\b/i;
+const WHY_RE = /\b(why|reasons?|cause|caused|justify|justification|explain|basis|what happened|news|announce\w*|split|dividend)\b/i;
 
 // Plain-language sector definitions, keyed by the sector values in the data.
 // The answer step may only use these, so it never improvises one.
@@ -131,7 +131,17 @@ already in a form fit to read aloud:
 
 Watchlist and model rows (predictions / model_track_record):
 - Never state a predicted_chg_pct value or promise a price move. Describe a watchlist counter
-  by its rank, signal and volatility_band, with risk_score in brackets (20-day volatility).
+  by its rank, signal and volatility_band. Write risk_score as "20-day volatility: 2.51%".
+- To explain or justify a watchlist pick, build the answer from its "reason" column: today's move,
+  how many times its normal daily move that was (move_vs_normal), and its place among the day's
+  fallers (fall_rank). Explain that the watchlist is a rebound list: the model ranks large falls of
+  normally steady counters highest. If the pick increased today, say it does not fit that pattern.
+- When the track record is given below the rows, use it to judge the pick: the picks' average
+  next-day move against the market's, how often a single pick rose, stayed flat or fell, and the
+  result of simply taking the day's biggest fallers. If model_mae is larger than no_change_mae,
+  say the model's predicted percentages are not reliable and only its ranking has value.
+- If no corporate action or news explains the fall, say that the data does not show why it fell,
+  and that a rebound is less likely if the fall came from bad news.
 - A volatility band describes how far the price has swung, in both directions -- never call a
   counter "safe", and never present "Volatile" as a sign it will rise. "Too little trading" means
   it traded on too few days to judge.
@@ -308,7 +318,7 @@ function aiText(resp) {
 function countersToExplain(question, rows) {
   const why = WHY_RE.test(question);
   const big = (r) =>
-    ["change_pct", "adj_change_pct", "chg_pct_filled"].some((k) => Math.abs(Number(r[k])) >= BIG_DAY_MOVE_PCT) ||
+    ["change_pct", "adj_change_pct", "chg_pct_filled", "today_chg_pct"].some((k) => Math.abs(Number(r[k])) >= BIG_DAY_MOVE_PCT) ||
     ["pct_change_usd", "usd_return_pct", "adj_usd_return_pct"].some((k) => Math.abs(Number(r[k])) >= BIG_PERIOD_MOVE_PCT);
   const bigNames = [], otherNames = [];
   for (const r of rows) {
@@ -530,6 +540,17 @@ async function handleAsk(request, env, origin, meta = {}) {
   const actions = await corporateActionsFor(env, counters);
   const news = await searchNews(env, counters, rows, actions);
   let context = "";
+  // Watchlist rows: add the track record, so the answer can judge the pick
+  // against how the watchlist has actually done, not only restate it.
+  if (rows.some((r) => r.watchlist_rank != null || r.reason != null) &&
+      !rows.some((r) => r.beat_market_days != null)) {
+    try {
+      const rec = await env.DB.prepare("SELECT * FROM model_track_record").first();
+      if (rec) context += `\n\nWatchlist track record (JSON):\n${JSON.stringify(rec)}`;
+    } catch (e) {
+      console.error("model_track_record lookup failed:", e?.message || e);
+    }
+  }
   if (actions.length) context += `\n\nCorporate actions on record (JSON):\n${JSON.stringify(actions).slice(0, 2000)}`;
   if (news) {
     context += `\n\nWeb findings (news/announcements, NOT from the price data):\n${news.text}` +

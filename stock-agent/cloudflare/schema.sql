@@ -53,7 +53,10 @@ CREATE TABLE predictions (
   "volatility_band"   TEXT,
   "days_traded_20"    INTEGER,
   "signal"            TEXT,
-  "watchlist_rank"    INTEGER
+  "watchlist_rank"    INTEGER,
+  "move_vs_normal"    REAL,
+  "fall_rank"         INTEGER,
+  "reason"            TEXT
 );
 
 -- One row: how the watchlist has done when replayed over recent days, and

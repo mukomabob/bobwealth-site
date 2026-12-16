@@ -66,6 +66,9 @@ Table: predictions (the site's ML watchlist: one row per counter from the latest
   days_traded_20    INTEGER how many of the last 20 sheets the counter traded on
   signal            TEXT    'bullish', 'bearish' or 'neutral'
   watchlist_rank    INTEGER 1-5 for the counters on today's watchlist, NULL otherwise
+  move_vs_normal    REAL    size of today's move divided by risk_score (3.7 = 3.7 times its normal move)
+  fall_rank         INTEGER 1 = largest decrease among counters that traded that day; NULL if it did not decrease
+  reason            TEXT    plain-language reason for the counter's place on the watchlist
 
 Table: model_track_record (exactly one row: how the watchlist has done, replayed day by day)
   price_date                        TEXT
@@ -138,8 +141,10 @@ Rules:
     ORDER BY date DESC LIMIT 1
 - Questions about the watchlist, picks, signals, what the model/AI thinks, "bullish", "risk"
   use the predictions table: the watchlist is WHERE watchlist_rank IS NOT NULL ORDER BY
-  watchlist_rank. Select price_date, signal, risk_score, volatility_band and watchlist_rank; you may ORDER BY
-  predicted_chg_pct but do not SELECT it.
+  watchlist_rank. Select counter, price_date, watchlist_rank, signal, today_chg_pct, risk_score,
+  volatility_band, move_vs_normal, fall_rank and reason; you may ORDER BY predicted_chg_pct but do
+  not SELECT it. For "why", "justify" or "explain" questions about a pick, select the same columns
+  for that counter.
 - Questions about splits, dividends, bonus issues or other corporate actions use corporate_actions,
   e.g. WHERE UPPER(counter) LIKE UPPER('%West Prop%') ORDER BY ex_date DESC.
 - Questions about how accurate the model is, its track record, or whether the picks work

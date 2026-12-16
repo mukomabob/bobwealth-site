@@ -333,7 +333,7 @@ TRACK_RECORD_DAYS = 60      # walk-forward window for the published track record
 WATCHLIST_SIZE = 5
 SIGNAL_THRESHOLD = 1.0      # pp; a prediction inside +/- this reads as "no clear signal"
 # Bump when predictions.json gains fields, so a day already published is rebuilt once.
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 # Volatility bands for the page and chatbot: the 20-day volatility split into
 # thirds across counters that traded on at least MIN_TRADED_DAYS of their last
 # 20 sheets. Counters below that are "Too little trading" rather than "Calm".
@@ -443,6 +443,42 @@ def signal_for(pred):
     return "neutral"
 
 
+def fmt_pct(x):
+    return f"{abs(x):.2f}%"
+
+
+def pick_reason(row, price_date, traded_count):
+    """Plain-language reason for a counter's place on the watchlist, in ASD-STE100
+    style, from facts in the sheets only. The model mostly ranks large falls of
+    normally steady counters highest, so the reason compares today's move with
+    the counter's normal daily move (its 20-day volatility)."""
+    chg, risk = row.get("change_pct"), row.get("risk_score")
+    if not bool(row["traded_today"]) or pd.isna(chg):
+        return f"It did not trade on {price_date}."
+    parts = []
+    if chg < 0:
+        parts.append(f"It decreased {fmt_pct(chg)} on {price_date}.")
+    elif chg > 0:
+        parts.append(f"It increased {fmt_pct(chg)} on {price_date}.")
+    else:
+        parts.append(f"Its price did not change on {price_date}.")
+    ratio = row.get("move_vs_normal")
+    if chg != 0 and pd.notna(risk) and risk > 0 and pd.notna(ratio):
+        parts.append(f"Its normal daily move is {risk:.2f}% (20-day volatility), "
+                     f"so this move was {ratio:.1f} times its normal size.")
+    if chg < 0 and pd.notna(row.get("fall_rank")):
+        parts.append(f"It was number {int(row['fall_rank'])} of {traded_count} counters "
+                     f"that traded, ranked by the size of the decrease.")
+    if chg > 0:
+        parts.append("This pick does not follow the model's usual pattern, "
+                     "which is a rebound after a large decrease.")
+    roll5 = row.get("roll5_chg")
+    if pd.notna(roll5):
+        direction = "decrease" if roll5 < 0 else "increase"
+        parts.append(f"Over its last 5 sheets, the average daily change was a {direction} of {fmt_pct(roll5)}.")
+    return " ".join(parts)
+
+
 def to_dict(row):
     return {
         "counter": str(row["counter"]),
@@ -458,6 +494,11 @@ def to_dict(row):
         "volatility_band": str(row["volatility_band"]),
         "days_traded_20": int(row["days_traded_20"]),
         "signal": str(row["signal"]),
+        # Why the counter is where it is: today's move against its normal daily
+        # move, its place among today's fallers, and a plain-language reason.
+        "move_vs_normal": safe_float(row.get("move_vs_normal"), 1),
+        "fall_rank": int(row["fall_rank"]) if pd.notna(row.get("fall_rank")) else None,
+        "reason": str(row.get("reason") or ""),
     }
 
 
@@ -485,6 +526,17 @@ def build_predictions(df, rows):
         return "Calm" if r["risk_score"] < calm_below else "Moderate" if r["risk_score"] < volatile_from else "Volatile"
 
     pred_df["volatility_band"] = pred_df.apply(band, axis=1)
+
+    traded_now = pred_df["traded_today"] == 1
+    pred_df["move_vs_normal"] = np.where(
+        traded_now & (pred_df["risk_score"] > 0),
+        pred_df["change_pct"].abs() / pred_df["risk_score"], np.nan)
+    pred_df["fall_rank"] = np.nan
+    fallers = traded_now & (pred_df["change_pct"] < 0)
+    pred_df.loc[fallers, "fall_rank"] = pred_df.loc[fallers, "change_pct"].rank(method="min")
+    traded_count = int(traded_now.sum())
+    price_date = latest_date.strftime("%d %B %Y").lstrip("0")
+    pred_df["reason"] = pred_df.apply(lambda r: pick_reason(r, price_date, traded_count), axis=1)
     pred_df = pred_df.sort_values("predicted_chg_pct", ascending=False).reset_index(drop=True)
     watchlist = pred_df[pred_df["traded_today"] == 1].head(WATCHLIST_SIZE)
 

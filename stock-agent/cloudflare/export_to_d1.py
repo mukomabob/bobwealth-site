@@ -41,6 +41,7 @@ PREDICTION_COLUMNS = [
     "price_date", "counter", "market", "sector", "close", "usd_price",
     "today_chg_pct", "traded_today", "predicted_chg_pct", "risk_score",
     "volatility_band", "days_traded_20", "signal", "watchlist_rank",
+    "move_vs_normal", "fall_rank", "reason",
 ]
 
 TRACK_RECORD_COLUMNS = [
