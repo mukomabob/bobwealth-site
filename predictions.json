@@ -1,6 +1,6 @@
 {
-  "schema_version": 3,
-  "generated": "2026-12-15T23:55:14.567650+00:00",
+  "schema_version": 4,
+  "generated": "2026-12-16T10:14:11.578809+00:00",
   "price_date": "2026-12-15",
   "training_days": 185,
   "method": "Random forest (scikit-learn) retrained daily on every archived FBC price sheet. Watchlist = the counters that traded today with the highest predicted next-day change.",
@@ -24,7 +24,10 @@
       "risk_score": 2.51,
       "volatility_band": "Calm",
       "days_traded_20": 20,
-      "signal": "bullish"
+      "signal": "bullish",
+      "move_vs_normal": 3.7,
+      "fall_rank": 4,
+      "reason": "It decreased 9.24% on 15 December 2026. Its normal daily move is 2.51% (20-day volatility), so this move was 3.7 times its normal size. It was number 4 of 36 counters that traded, ranked by the size of the decrease. Over its last 5 sheets, the average daily change was a decrease of 1.78%."
     },
     {
       "counter": "Tn Cybertech Investments Holdings Limited",
@@ -38,7 +41,10 @@
       "risk_score": 2.25,
       "volatility_band": "Calm",
       "days_traded_20": 20,
-      "signal": "bullish"
+      "signal": "bullish",
+      "move_vs_normal": 3.4,
+      "fall_rank": 5,
+      "reason": "It decreased 7.56% on 15 December 2026. Its normal daily move is 2.25% (20-day volatility), so this move was 3.4 times its normal size. It was number 5 of 36 counters that traded, ranked by the size of the decrease. Over its last 5 sheets, the average daily change was a decrease of 1.88%."
     },
     {
       "counter": "CBZ",
@@ -52,7 +58,10 @@
       "risk_score": 6.86,
       "volatility_band": "Volatile",
       "days_traded_20": 17,
-      "signal": "bullish"
+      "signal": "bullish",
+      "move_vs_normal": 1.9,
+      "fall_rank": 1,
+      "reason": "It decreased 13.18% on 15 December 2026. Its normal daily move is 6.86% (20-day volatility), so this move was 1.9 times its normal size. It was number 1 of 36 counters that traded, ranked by the size of the decrease. Over its last 5 sheets, the average daily change was a decrease of 3.70%."
     },
     {
       "counter": "First Capital Bank Limited",
@@ -66,7 +75,10 @@
       "risk_score": 2.15,
       "volatility_band": "Calm",
       "days_traded_20": 19,
-      "signal": "bullish"
+      "signal": "bullish",
+      "move_vs_normal": 3.1,
+      "fall_rank": 6,
+      "reason": "It decreased 6.77% on 15 December 2026. Its normal daily move is 2.15% (20-day volatility), so this move was 3.1 times its normal size. It was number 6 of 36 counters that traded, ranked by the size of the decrease. Over its last 5 sheets, the average daily change was a decrease of 0.63%."
     },
     {
       "counter": "BAT",
@@ -80,7 +92,10 @@
       "risk_score": 6.71,
       "volatility_band": "Volatile",
       "days_traded_20": 11,
-      "signal": "bullish"
+      "signal": "bullish",
+      "move_vs_normal": 2.0,
+      "fall_rank": null,
+      "reason": "It increased 13.37% on 15 December 2026. Its normal daily move is 6.71% (20-day volatility), so this move was 2.0 times its normal size. This pick does not follow the model's usual pattern, which is a rebound after a large decrease. Over its last 5 sheets, the average daily change was a decrease of 3.42%."
     }
   ],
   "track_record": {
@@ -113,7 +128,10 @@
       "risk_score": 2.51,
       "volatility_band": "Calm",
       "days_traded_20": 20,
-      "signal": "bullish"
+      "signal": "bullish",
+      "move_vs_normal": 3.7,
+      "fall_rank": 4,
+      "reason": "It decreased 9.24% on 15 December 2026. Its normal daily move is 2.51% (20-day volatility), so this move was 3.7 times its normal size. It was number 4 of 36 counters that traded, ranked by the size of the decrease. Over its last 5 sheets, the average daily change was a decrease of 1.78%."
     },
     {
       "counter": "Tn Cybertech Investments Holdings Limited",
@@ -127,7 +145,10 @@
       "risk_score": 2.25,
       "volatility_band": "Calm",
       "days_traded_20": 20,
-      "signal": "bullish"
+      "signal": "bullish",
+      "move_vs_normal": 3.4,
+      "fall_rank": 5,
+      "reason": "It decreased 7.56% on 15 December 2026. Its normal daily move is 2.25% (20-day volatility), so this move was 3.4 times its normal size. It was number 5 of 36 counters that traded, ranked by the size of the decrease. Over its last 5 sheets, the average daily change was a decrease of 1.88%."
     },
     {
       "counter": "Zimplow Holdings Limited",
@@ -141,7 +162,10 @@
       "risk_score": 7.51,
       "volatility_band": "Volatile",
       "days_traded_20": 15,
-      "signal": "bullish"
+      "signal": "bullish",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "Nampak",
@@ -155,7 +179,10 @@
       "risk_score": 5.06,
       "volatility_band": "Moderate",
       "days_traded_20": 8,
-      "signal": "bullish"
+      "signal": "bullish",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "CBZ",
@@ -169,7 +196,10 @@
       "risk_score": 6.86,
       "volatility_band": "Volatile",
       "days_traded_20": 17,
-      "signal": "bullish"
+      "signal": "bullish",
+      "move_vs_normal": 1.9,
+      "fall_rank": 1,
+      "reason": "It decreased 13.18% on 15 December 2026. Its normal daily move is 6.86% (20-day volatility), so this move was 1.9 times its normal size. It was number 1 of 36 counters that traded, ranked by the size of the decrease. Over its last 5 sheets, the average daily change was a decrease of 3.70%."
     },
     {
       "counter": "First Capital Bank Limited",
@@ -183,7 +213,10 @@
       "risk_score": 2.15,
       "volatility_band": "Calm",
       "days_traded_20": 19,
-      "signal": "bullish"
+      "signal": "bullish",
+      "move_vs_normal": 3.1,
+      "fall_rank": 6,
+      "reason": "It decreased 6.77% on 15 December 2026. Its normal daily move is 2.15% (20-day volatility), so this move was 3.1 times its normal size. It was number 6 of 36 counters that traded, ranked by the size of the decrease. Over its last 5 sheets, the average daily change was a decrease of 0.63%."
     },
     {
       "counter": "BAT",
@@ -197,7 +230,10 @@
       "risk_score": 6.71,
       "volatility_band": "Volatile",
       "days_traded_20": 11,
-      "signal": "bullish"
+      "signal": "bullish",
+      "move_vs_normal": 2.0,
+      "fall_rank": null,
+      "reason": "It increased 13.37% on 15 December 2026. Its normal daily move is 6.71% (20-day volatility), so this move was 2.0 times its normal size. This pick does not follow the model's usual pattern, which is a rebound after a large decrease. Over its last 5 sheets, the average daily change was a decrease of 3.42%."
     },
     {
       "counter": "Masimba",
@@ -211,7 +247,10 @@
       "risk_score": 5.64,
       "volatility_band": "Moderate",
       "days_traded_20": 11,
-      "signal": "bullish"
+      "signal": "bullish",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "West Prop Holdings Limited",
@@ -225,7 +264,10 @@
       "risk_score": 3.8,
       "volatility_band": "Too little trading",
       "days_traded_20": 2,
-      "signal": "bullish"
+      "signal": "bullish",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "RTG",
@@ -239,7 +281,10 @@
       "risk_score": 6.14,
       "volatility_band": "Volatile",
       "days_traded_20": 16,
-      "signal": "bullish"
+      "signal": "bullish",
+      "move_vs_normal": 2.0,
+      "fall_rank": 2,
+      "reason": "It decreased 12.18% on 15 December 2026. Its normal daily move is 6.14% (20-day volatility), so this move was 2.0 times its normal size. It was number 2 of 36 counters that traded, ranked by the size of the decrease. Over its last 5 sheets, the average daily change was a decrease of 3.88%."
     },
     {
       "counter": "Invictus Energy ZDR",
@@ -253,7 +298,10 @@
       "risk_score": 7.46,
       "volatility_band": "Volatile",
       "days_traded_20": 19,
-      "signal": "bullish"
+      "signal": "bullish",
+      "move_vs_normal": 0.9,
+      "fall_rank": 7,
+      "reason": "It decreased 6.56% on 15 December 2026. Its normal daily move is 7.46% (20-day volatility), so this move was 0.9 times its normal size. It was number 7 of 36 counters that traded, ranked by the size of the decrease. Over its last 5 sheets, the average daily change was a decrease of 2.73%."
     },
     {
       "counter": "Fbc",
@@ -267,7 +315,10 @@
       "risk_score": 4.51,
       "volatility_band": "Moderate",
       "days_traded_20": 17,
-      "signal": "bullish"
+      "signal": "bullish",
+      "move_vs_normal": 2.4,
+      "fall_rank": 3,
+      "reason": "It decreased 10.81% on 15 December 2026. Its normal daily move is 4.51% (20-day volatility), so this move was 2.4 times its normal size. It was number 3 of 36 counters that traded, ranked by the size of the decrease. Over its last 5 sheets, the average daily change was a decrease of 2.16%."
     },
     {
       "counter": "Proplastics",
@@ -281,7 +332,10 @@
       "risk_score": 5.83,
       "volatility_band": "Volatile",
       "days_traded_20": 11,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "Afdis",
@@ -295,7 +349,10 @@
       "risk_score": 5.55,
       "volatility_band": "Moderate",
       "days_traded_20": 9,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 1.5,
+      "fall_rank": null,
+      "reason": "It increased 8.58% on 15 December 2026. Its normal daily move is 5.55% (20-day volatility), so this move was 1.5 times its normal size. This pick does not follow the model's usual pattern, which is a rebound after a large decrease. Over its last 5 sheets, the average daily change was a increase of 1.72%."
     },
     {
       "counter": "Willdale",
@@ -309,7 +366,10 @@
       "risk_score": 4.64,
       "volatility_band": "Moderate",
       "days_traded_20": 12,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 2.6,
+      "fall_rank": null,
+      "reason": "It increased 12.09% on 15 December 2026. Its normal daily move is 4.64% (20-day volatility), so this move was 2.6 times its normal size. This pick does not follow the model's usual pattern, which is a rebound after a large decrease. Over its last 5 sheets, the average daily change was a increase of 2.42%."
     },
     {
       "counter": "Nmbz",
@@ -323,7 +383,10 @@
       "risk_score": 5.6,
       "volatility_band": "Moderate",
       "days_traded_20": 8,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "Seedco Int",
@@ -337,7 +400,10 @@
       "risk_score": 7.06,
       "volatility_band": "Volatile",
       "days_traded_20": 19,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 0.9,
+      "fall_rank": 8,
+      "reason": "It decreased 6.17% on 15 December 2026. Its normal daily move is 7.06% (20-day volatility), so this move was 0.9 times its normal size. It was number 8 of 36 counters that traded, ranked by the size of the decrease. Over its last 5 sheets, the average daily change was a decrease of 2.48%."
     },
     {
       "counter": "Econet InfraCo",
@@ -351,7 +417,10 @@
       "risk_score": 2.71,
       "volatility_band": "Calm",
       "days_traded_20": 20,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 1.2,
+      "fall_rank": 10,
+      "reason": "It decreased 3.24% on 15 December 2026. Its normal daily move is 2.71% (20-day volatility), so this move was 1.2 times its normal size. It was number 10 of 36 counters that traded, ranked by the size of the decrease. Over its last 5 sheets, the average daily change was a decrease of 0.54%."
     },
     {
       "counter": "Innscor Africa Limited",
@@ -365,7 +434,10 @@
       "risk_score": 4.39,
       "volatility_band": "Moderate",
       "days_traded_20": 20,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 0.9,
+      "fall_rank": 9,
+      "reason": "It decreased 3.79% on 15 December 2026. Its normal daily move is 4.39% (20-day volatility), so this move was 0.9 times its normal size. It was number 9 of 36 counters that traded, ranked by the size of the decrease. Over its last 5 sheets, the average daily change was a decrease of 0.20%."
     },
     {
       "counter": "Nedbank ZDR",
@@ -379,7 +451,10 @@
       "risk_score": 4.97,
       "volatility_band": "Too little trading",
       "days_traded_20": 5,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "Tigere Reit",
@@ -393,7 +468,10 @@
       "risk_score": 3.37,
       "volatility_band": "Moderate",
       "days_traded_20": 20,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 0.9,
+      "fall_rank": null,
+      "reason": "It increased 3.04% on 15 December 2026. Its normal daily move is 3.37% (20-day volatility), so this move was 0.9 times its normal size. This pick does not follow the model's usual pattern, which is a rebound after a large decrease. Over its last 5 sheets, the average daily change was a increase of 0.67%."
     },
     {
       "counter": "Zb",
@@ -407,7 +485,10 @@
       "risk_score": 3.69,
       "volatility_band": "Moderate",
       "days_traded_20": 10,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "Morgan & CO in Zim ETF",
@@ -421,7 +502,10 @@
       "risk_score": 4.57,
       "volatility_band": "Moderate",
       "days_traded_20": 6,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 1.0,
+      "fall_rank": null,
+      "reason": "It increased 4.55% on 15 December 2026. Its normal daily move is 4.57% (20-day volatility), so this move was 1.0 times its normal size. This pick does not follow the model's usual pattern, which is a rebound after a large decrease. Over its last 5 sheets, the average daily change was a increase of 0.91%."
     },
     {
       "counter": "Turnall",
@@ -435,7 +519,10 @@
       "risk_score": 4.87,
       "volatility_band": "Moderate",
       "days_traded_20": 8,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "Seedco Ltd",
@@ -449,7 +536,10 @@
       "risk_score": 3.99,
       "volatility_band": "Moderate",
       "days_traded_20": 20,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 0.4,
+      "fall_rank": 11,
+      "reason": "It decreased 1.50% on 15 December 2026. Its normal daily move is 3.99% (20-day volatility), so this move was 0.4 times its normal size. It was number 11 of 36 counters that traded, ranked by the size of the decrease. Over its last 5 sheets, the average daily change was a increase of 1.29%."
     },
     {
       "counter": "Datvest ETF",
@@ -463,7 +553,10 @@
       "risk_score": 0.23,
       "volatility_band": "Too little trading",
       "days_traded_20": 4,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "Zimre",
@@ -477,7 +570,10 @@
       "risk_score": 6.53,
       "volatility_band": "Volatile",
       "days_traded_20": 14,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 0.1,
+      "fall_rank": null,
+      "reason": "It increased 0.39% on 15 December 2026. Its normal daily move is 6.53% (20-day volatility), so this move was 0.1 times its normal size. This pick does not follow the model's usual pattern, which is a rebound after a large decrease. Over its last 5 sheets, the average daily change was a decrease of 1.17%."
     },
     {
       "counter": "ART",
@@ -491,7 +587,10 @@
       "risk_score": 0.9,
       "volatility_band": "Too little trading",
       "days_traded_20": 3,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "CFI",
@@ -505,7 +604,10 @@
       "risk_score": 0.0,
       "volatility_band": "Too little trading",
       "days_traded_20": 2,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "Dairibord",
@@ -519,7 +621,10 @@
       "risk_score": 2.28,
       "volatility_band": "Calm",
       "days_traded_20": 7,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "Delta",
@@ -533,7 +638,10 @@
       "risk_score": 2.51,
       "volatility_band": "Calm",
       "days_traded_20": 20,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 0.1,
+      "fall_rank": null,
+      "reason": "It increased 0.23% on 15 December 2026. Its normal daily move is 2.51% (20-day volatility), so this move was 0.1 times its normal size. This pick does not follow the model's usual pattern, which is a rebound after a large decrease. Over its last 5 sheets, the average daily change was a decrease of 0.26%."
     },
     {
       "counter": "Zeco",
@@ -547,7 +655,10 @@
       "risk_score": 0.0,
       "volatility_band": "Too little trading",
       "days_traded_20": 0,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "Zimpapers",
@@ -561,7 +672,10 @@
       "risk_score": 0.57,
       "volatility_band": "Calm",
       "days_traded_20": 6,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "Riozim",
@@ -575,7 +689,10 @@
       "risk_score": 4.98,
       "volatility_band": "Too little trading",
       "days_traded_20": 4,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "Fidelity",
@@ -589,7 +706,10 @@
       "risk_score": 3.78,
       "volatility_band": "Too little trading",
       "days_traded_20": 1,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "Tanganda",
@@ -603,7 +723,10 @@
       "risk_score": 1.24,
       "volatility_band": "Calm",
       "days_traded_20": 11,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 0.1,
+      "fall_rank": 16,
+      "reason": "It decreased 0.08% on 15 December 2026. Its normal daily move is 1.24% (20-day volatility), so this move was 0.1 times its normal size. It was number 16 of 36 counters that traded, ranked by the size of the decrease. Over its last 5 sheets, the average daily change was a decrease of 0.52%."
     },
     {
       "counter": "FMW Gold ETF",
@@ -617,7 +740,10 @@
       "risk_score": 1.54,
       "volatility_band": "Calm",
       "days_traded_20": 19,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 0.0,
+      "fall_rank": null,
+      "reason": "Its price did not change on 15 December 2026. Over its last 5 sheets, the average daily change was a decrease of 0.32%."
     },
     {
       "counter": "Kavango Resources Plc",
@@ -631,7 +757,10 @@
       "risk_score": 2.55,
       "volatility_band": "Calm",
       "days_traded_20": 20,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 0.4,
+      "fall_rank": null,
+      "reason": "It increased 1.00% on 15 December 2026. Its normal daily move is 2.55% (20-day volatility), so this move was 0.4 times its normal size. This pick does not follow the model's usual pattern, which is a rebound after a large decrease. Over its last 5 sheets, the average daily change was a increase of 1.01%."
     },
     {
       "counter": "ZSE Holdings",
@@ -645,7 +774,10 @@
       "risk_score": 2.71,
       "volatility_band": "Calm",
       "days_traded_20": 12,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "Cass Saddle Agriculture ETF",
@@ -659,7 +791,10 @@
       "risk_score": 3.25,
       "volatility_band": "Calm",
       "days_traded_20": 14,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 0.0,
+      "fall_rank": null,
+      "reason": "Its price did not change on 15 December 2026. Over its last 5 sheets, the average daily change was a increase of 0.00%."
     },
     {
       "counter": "Old Mutual Limited",
@@ -673,7 +808,10 @@
       "risk_score": 1.96,
       "volatility_band": "Calm",
       "days_traded_20": 20,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 0.2,
+      "fall_rank": 15,
+      "reason": "It decreased 0.37% on 15 December 2026. Its normal daily move is 1.96% (20-day volatility), so this move was 0.2 times its normal size. It was number 15 of 36 counters that traded, ranked by the size of the decrease. Over its last 5 sheets, the average daily change was a increase of 0.28%."
     },
     {
       "counter": "Morgan & CO M-Sector ETF",
@@ -687,7 +825,10 @@
       "risk_score": 3.7,
       "volatility_band": "Moderate",
       "days_traded_20": 6,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 0.0,
+      "fall_rank": null,
+      "reason": "Its price did not change on 15 December 2026. Over its last 5 sheets, the average daily change was a increase of 0.00%."
     },
     {
       "counter": "Pfuma REIT",
@@ -701,7 +842,10 @@
       "risk_score": 1.47,
       "volatility_band": "Calm",
       "days_traded_20": 20,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 0.1,
+      "fall_rank": null,
+      "reason": "It increased 0.13% on 15 December 2026. Its normal daily move is 1.47% (20-day volatility), so this move was 0.1 times its normal size. This pick does not follow the model's usual pattern, which is a rebound after a large decrease. Over its last 5 sheets, the average daily change was a increase of 0.03%."
     },
     {
       "counter": "Revitus",
@@ -715,7 +859,10 @@
       "risk_score": 1.33,
       "volatility_band": "Calm",
       "days_traded_20": 13,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 0.0,
+      "fall_rank": null,
+      "reason": "Its price did not change on 15 December 2026. Over its last 5 sheets, the average daily change was a decrease of 0.49%."
     },
     {
       "counter": "Meikles",
@@ -729,7 +876,10 @@
       "risk_score": 5.38,
       "volatility_band": "Moderate",
       "days_traded_20": 13,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "Mash Holdings",
@@ -743,7 +893,10 @@
       "risk_score": 3.15,
       "volatility_band": "Calm",
       "days_traded_20": 15,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 0.1,
+      "fall_rank": 14,
+      "reason": "It decreased 0.43% on 15 December 2026. Its normal daily move is 3.15% (20-day volatility), so this move was 0.1 times its normal size. It was number 14 of 36 counters that traded, ranked by the size of the decrease. Over its last 5 sheets, the average daily change was a decrease of 0.59%."
     },
     {
       "counter": "Ariston",
@@ -757,7 +910,10 @@
       "risk_score": 5.66,
       "volatility_band": "Volatile",
       "days_traded_20": 20,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 0.2,
+      "fall_rank": 12,
+      "reason": "It decreased 1.15% on 15 December 2026. Its normal daily move is 5.66% (20-day volatility), so this move was 0.2 times its normal size. It was number 12 of 36 counters that traded, ranked by the size of the decrease. Over its last 5 sheets, the average daily change was a decrease of 0.20%."
     },
     {
       "counter": "General Beltings",
@@ -771,7 +927,10 @@
       "risk_score": 6.91,
       "volatility_band": "Volatile",
       "days_traded_20": 18,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "Simbisa",
@@ -785,7 +944,10 @@
       "risk_score": 5.83,
       "volatility_band": "Volatile",
       "days_traded_20": 20,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 1.3,
+      "fall_rank": null,
+      "reason": "It increased 7.45% on 15 December 2026. Its normal daily move is 5.83% (20-day volatility), so this move was 1.3 times its normal size. This pick does not follow the model's usual pattern, which is a rebound after a large decrease. Over its last 5 sheets, the average daily change was a increase of 1.50%."
     },
     {
       "counter": "FML",
@@ -799,7 +961,10 @@
       "risk_score": 6.47,
       "volatility_band": "Volatile",
       "days_traded_20": 17,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 2.3,
+      "fall_rank": null,
+      "reason": "It increased 14.57% on 15 December 2026. Its normal daily move is 6.47% (20-day volatility), so this move was 2.3 times its normal size. This pick does not follow the model's usual pattern, which is a rebound after a large decrease. Over its last 5 sheets, the average daily change was a increase of 3.25%."
     },
     {
       "counter": "TSL",
@@ -813,7 +978,10 @@
       "risk_score": 5.76,
       "volatility_band": "Volatile",
       "days_traded_20": 18,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 0.6,
+      "fall_rank": null,
+      "reason": "It increased 3.56% on 15 December 2026. Its normal daily move is 5.76% (20-day volatility), so this move was 0.6 times its normal size. This pick does not follow the model's usual pattern, which is a rebound after a large decrease. Over its last 5 sheets, the average daily change was a decrease of 0.99%."
     },
     {
       "counter": "Cafca Limited",
@@ -827,7 +995,10 @@
       "risk_score": 5.71,
       "volatility_band": "Too little trading",
       "days_traded_20": 4,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 0.0,
+      "fall_rank": null,
+      "reason": "It increased 0.15% on 15 December 2026. Its normal daily move is 5.71% (20-day volatility), so this move was 0.0 times its normal size. This pick does not follow the model's usual pattern, which is a rebound after a large decrease. Over its last 5 sheets, the average daily change was a increase of 2.99%."
     },
     {
       "counter": "Starafrica",
@@ -841,7 +1012,10 @@
       "risk_score": 8.98,
       "volatility_band": "Volatile",
       "days_traded_20": 19,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 0.0,
+      "fall_rank": null,
+      "reason": "It increased 0.26% on 15 December 2026. Its normal daily move is 8.98% (20-day volatility), so this move was 0.0 times its normal size. This pick does not follow the model's usual pattern, which is a rebound after a large decrease. Over its last 5 sheets, the average daily change was a increase of 0.36%."
     },
     {
       "counter": "Hippo",
@@ -855,7 +1029,10 @@
       "risk_score": 9.5,
       "volatility_band": "Volatile",
       "days_traded_20": 13,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "Eagle REIT",
@@ -869,7 +1046,10 @@
       "risk_score": 3.31,
       "volatility_band": "Moderate",
       "days_traded_20": 18,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 3.5,
+      "fall_rank": null,
+      "reason": "It increased 11.54% on 15 December 2026. Its normal daily move is 3.31% (20-day volatility), so this move was 3.5 times its normal size. This pick does not follow the model's usual pattern, which is a rebound after a large decrease. Over its last 5 sheets, the average daily change was a increase of 2.95%."
     },
     {
       "counter": "Padenga",
@@ -883,7 +1063,10 @@
       "risk_score": 5.14,
       "volatility_band": "Moderate",
       "days_traded_20": 20,
-      "signal": "neutral"
+      "signal": "neutral",
+      "move_vs_normal": 0.0,
+      "fall_rank": null,
+      "reason": "It increased 0.15% on 15 December 2026. Its normal daily move is 5.14% (20-day volatility), so this move was 0.0 times its normal size. This pick does not follow the model's usual pattern, which is a rebound after a large decrease. Over its last 5 sheets, the average daily change was a increase of 1.88%."
     },
     {
       "counter": "Unifreight",
@@ -897,7 +1080,10 @@
       "risk_score": 31.67,
       "volatility_band": "Volatile",
       "days_traded_20": 13,
-      "signal": "bearish"
+      "signal": "bearish",
+      "move_vs_normal": null,
+      "fall_rank": null,
+      "reason": "It did not trade on 15 December 2026."
     },
     {
       "counter": "Caledonia",
@@ -911,7 +1097,10 @@
       "risk_score": 9.74,
       "volatility_band": "Volatile",
       "days_traded_20": 20,
-      "signal": "bearish"
+      "signal": "bearish",
+      "move_vs_normal": 0.1,
+      "fall_rank": 13,
+      "reason": "It decreased 0.60% on 15 December 2026. Its normal daily move is 9.74% (20-day volatility), so this move was 0.1 times its normal size. It was number 13 of 36 counters that traded, ranked by the size of the decrease. Over its last 5 sheets, the average daily change was a increase of 0.95%."
     }
   ]
 }

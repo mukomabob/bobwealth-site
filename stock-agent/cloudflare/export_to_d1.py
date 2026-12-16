@@ -97,8 +97,11 @@ def prediction_rows(predictions_path):
         snap = json.load(f)
     price_date = snap.get("price_date")
     ranks = {p["counter"]: i + 1 for i, p in enumerate(snap.get("watchlist") or [])}
+    # .get() for every column: a predictions.json written before a column was
+    # added (e.g. reason, before the next daily run) loads with NULLs, not a KeyError.
     preds = [
-        {**p, "price_date": price_date, "watchlist_rank": ranks.get(p["counter"])}
+        {c: {**p, "price_date": price_date, "watchlist_rank": ranks.get(p["counter"])}.get(c)
+         for c in PREDICTION_COLUMNS}
         for p in snap.get("all_predictions") or []
     ]
     record = {
