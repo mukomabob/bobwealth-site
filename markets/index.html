@@ -216,40 +216,39 @@ select option{background:var(--panel-2);color:var(--text)}
 .sim-ask{margin:12px 0 28px;border:1px solid var(--border);background:var(--panel-2);padding:20px 24px}
 .sim-ask-title{display:flex;flex-direction:column;gap:4px;margin-bottom:14px;font-family:var(--display);font-size:18px;font-weight:700;color:var(--strong)}
 .sim-ask-title span{font-family:var(--font);font-size:12px;font-weight:400;color:var(--text-2)}
-.sim-ask-form{display:flex;gap:8px}
-.sim-ask-input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--border);padding:11px 14px;color:var(--text);font-family:var(--font);font-size:14px;outline:none;border-radius:0}
+.sim-ask-form{display:flex;gap:8px;margin-top:14px}
+.sim-ask-input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--border);padding:11px 14px;color:var(--text);font-family:var(--font);font-size:14px;outline:none;border-radius:20px}
 .sim-ask-input:focus{border-color:var(--text-2)}
-.sim-ask-btn{background:var(--strong);border:1px solid var(--strong);color:var(--bg);font-weight:600;font-size:13px;padding:11px 22px;cursor:pointer}
+.sim-ask-model{background:var(--bg);border:1px solid var(--border);color:var(--text-2);font-family:var(--mono);font-size:11px;padding:0 10px;border-radius:20px;outline:none}
+.sim-ask-btn{background:var(--strong);border:1px solid var(--strong);color:var(--bg);font-weight:600;font-size:13px;padding:11px 22px;cursor:pointer;border-radius:20px}
 .sim-ask-btn:disabled{opacity:.5;cursor:default}
-.sim-ask-clear{background:transparent;border:1px solid var(--border);color:var(--text-2);font-size:13px;padding:11px 14px;cursor:pointer;white-space:nowrap}
+.sim-ask-clear{background:transparent;border:1px solid var(--border);color:var(--text-2);font-size:13px;padding:11px 14px;cursor:pointer;white-space:nowrap;border-radius:20px}
 .sim-ask-clear:hover{color:var(--text)}
 .sim-ask-clear[hidden]{display:none}
-.sim-ask-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.sim-ask-chip{background:var(--bg);border:1px solid var(--border);color:var(--text-2);font-family:var(--mono);font-size:11px;padding:5px 10px;cursor:pointer}
+.sim-ask-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.sim-ask-chip{background:var(--bg);border:1px solid var(--border);color:var(--text-2);font-family:var(--mono);font-size:11px;padding:5px 10px;cursor:pointer;border-radius:14px}
 .sim-ask-chip:hover{color:var(--text);border-color:var(--text-3)}
-.sim-ask-answer{margin-top:16px;background:var(--bg);border:1px solid var(--border);border-left:2px solid var(--text-2);padding:12px 14px}
-.sim-ask-text{font-size:13px;line-height:1.6;color:var(--text);white-space:pre-line}
-.sim-ask-text.loading{color:var(--text-3)}
+/* chat: questions on the right, answers on the left, newest at the bottom */
+.sim-ask-chat{display:flex;flex-direction:column;gap:10px;margin-top:14px;max-height:560px;overflow-y:auto;padding-right:4px}
+.sim-ask-chat[hidden]{display:none}
+.ask-bubble{max-width:85%;padding:10px 14px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.ask-bubble.user{align-self:flex-end;max-width:75%;background:var(--strong);color:var(--bg);border-radius:16px 16px 4px 16px}
+.ask-bubble.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:16px 16px 16px 4px}
+.ask-bubble.bot.loading .sim-ask-text{color:var(--text-3)}
+.sim-ask-text{font-size:13px;line-height:1.6;color:var(--text)}
+.sim-ask-text.error{color:var(--down)}
 .sim-ask-text .ask-h{font-weight:600;color:var(--text);margin-top:10px}
 .sim-ask-text .ask-h:first-child{margin-top:0}
-.sim-ask-text ul{margin:2px 0 0;padding-left:18px;white-space:normal}
+.sim-ask-text ul{margin:2px 0 0;padding-left:18px}
 .sim-ask-text li{margin:2px 0}
 .sim-ask-text .ask-note{margin-top:10px;font-size:11px;color:var(--text-3)}
-.sim-ask-text.error{color:var(--down)}
-.sim-ask-filter{margin-top:6px;font-family:var(--mono);font-size:10px;color:var(--text-2);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sim-ask-filter{margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--text-2);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sim-ask-filter[hidden]{display:none}
 .sim-ask-filter button{background:transparent;border:1px solid var(--border);color:var(--text-2);font-family:var(--mono);font-size:10px;padding:2px 8px;cursor:pointer}
-.sim-ask-log{margin-top:16px;display:flex;flex-direction:column;gap:10px}
-.sim-ask-log[hidden]{display:none}
-.sim-ask-turn{border:1px solid var(--border);background:var(--bg);padding:10px 14px;opacity:.8}
-.sim-ask-q{font-family:var(--mono);font-size:11px;color:var(--text-2);margin-bottom:6px;overflow-wrap:anywhere}
-.sim-ask-q::before{content:'Q  ';color:var(--text-3)}
-.sim-ask-turn .sim-ask-text{font-size:12px}
-.sim-ask-meta{margin-top:6px;font-family:var(--mono);font-size:10px;color:var(--text-3);display:flex;flex-wrap:wrap;gap:4px 14px}
-.sim-ask-meta[hidden]{display:none}
-.sim-ask-sources{margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--text-3);display:flex;flex-wrap:wrap;gap:4px 12px}
-.sim-ask-sources[hidden]{display:none}
+.sim-ask-meta{margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--text-3);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.sim-ask-meta button{background:none;border:none;color:var(--text-3);font-family:var(--mono);font-size:10px;cursor:pointer;padding:0;text-decoration:underline}
+.sim-ask-sources{margin-top:6px;font-family:var(--mono);font-size:10px;color:var(--text-3);display:flex;flex-wrap:wrap;gap:4px 12px}
 .sim-ask-sources a{color:var(--text-2);text-decoration:underline;overflow-wrap:anywhere}
-.sim-ask-sql-toggle{margin-top:6px;background:none;border:none;color:var(--text-3);font-family:var(--mono);font-size:10px;cursor:pointer;padding:0;text-decoration:underline}
 .sim-ask-sql{margin-top:6px;white-space:pre-wrap;font-family:var(--mono);font-size:10px;color:var(--text-2);background:var(--panel-2);padding:8px}
 
 /* RIGHT RAIL */
@@ -452,27 +451,23 @@ try { const t = localStorage.getItem('bw_theme'); if (t === 'light') document.do
     <div class="vp" id="page-barchart">
     <div class="sim-ask" id="simAsk">
       <h2 class="sim-ask-title">Ask the data <span>Ask about ZSE and VFEX prices, returns and the watchlist in plain English. The chart below narrows to the counters in the answer.</span></h2>
-      <form class="sim-ask-form" id="simAskForm">
-        <input type="text" class="sim-ask-input" id="simAskInput" placeholder="e.g. Which REITs have gained most this year?" autocomplete="off" maxlength="500" required>
-        <button type="submit" class="sim-ask-btn" id="simAskBtn">Ask</button>
-        <button type="button" class="sim-ask-clear" id="simAskClear" hidden title="Clear the question and show every counter again">Clear</button>
-      </form>
       <div class="sim-ask-chips">
         <button type="button" class="sim-ask-chip">Top 5 gainers this year</button>
         <button type="button" class="sim-ask-chip">Which REITs are up the most?</button>
         <button type="button" class="sim-ask-chip">Most traded counters this month</button>
         <button type="button" class="sim-ask-chip">What's on today's watchlist?</button>
       </div>
-      <div class="sim-ask-log" id="simAskLog" hidden aria-label="Earlier questions in this session"></div>
-      <div class="sim-ask-answer" id="simAskAnswer" hidden>
-        <div class="sim-ask-q" id="simAskQ"></div>
-        <div class="sim-ask-text" id="simAskText" aria-live="polite"></div>
-        <div class="sim-ask-sources" id="simAskSources" hidden></div>
-        <div class="sim-ask-meta" id="simAskMeta" hidden></div>
-        <div class="sim-ask-filter" id="simAskFilter" hidden></div>
-        <button type="button" class="sim-ask-sql-toggle" id="simAskSqlToggle" hidden>Show the query</button>
-        <pre class="sim-ask-sql" id="simAskSql" hidden></pre>
-      </div>
+      <div class="sim-ask-chat" id="simAskChat" hidden aria-live="polite" aria-label="Questions and answers in this session"></div>
+      <div class="sim-ask-filter" id="simAskFilter" hidden></div>
+      <form class="sim-ask-form" id="simAskForm">
+        <input type="text" class="sim-ask-input" id="simAskInput" placeholder="Which REITs have gained most this year?" autocomplete="off" maxlength="500" required>
+        <select class="sim-ask-model" id="simAskModel" title="The model that answers" aria-label="Model">
+          <option value="caimex">Caimex DeepSeek</option>
+          <option value="workers_ai">Workers AI Llama (faster)</option>
+        </select>
+        <button type="submit" class="sim-ask-btn" id="simAskBtn">Ask</button>
+        <button type="button" class="sim-ask-clear" id="simAskClear" hidden title="Start a new conversation and show every counter again">Clear</button>
+      </form>
     </div>
     <div id="barchartContent">
       <div class="state-card"><div class="spinner"></div><h3>Preparing chart</h3></div>
@@ -1381,9 +1376,6 @@ let _askHistory = [];
 const newAskSession = () => (window.crypto && crypto.randomUUID
   ? crypto.randomUUID().replace(/-/g, '') : Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 24);
 let _askSession = newAskSession();
-// The finished turn on screen. It moves into the session log when a new
-// question starts, so the whole session stays visible.
-let _askCurrent = null;
 
 // Short names for the model labels under each answer.
 function askModelName(id) {
@@ -1391,14 +1383,8 @@ function askModelName(id) {
   if (/^claude-haiku/i.test(id)) return 'Claude Haiku';
   if (/^claude-/i.test(id)) return 'Claude';
   if (/deepseek/i.test(id)) return 'Caimex DeepSeek';
-  if (id.startsWith('@cf/')) return 'Workers AI (fallback)';
+  if (id.startsWith('@cf/')) return 'Workers AI Llama';
   return id;
-}
-
-function askMetaParts(data) {
-  if (!data || (!data.sqlBy && !data.answerBy)) return [];
-  return ['SQL: ' + askModelName(data.sqlBy), 'Answer: ' + askModelName(data.answerBy),
-          'Web search: ' + (data.searched ? 'yes' : 'no')];
 }
 
 // Render an answer: "**Heading**" lines become headings, "- " lines become
@@ -1440,99 +1426,108 @@ function renderAskAnswer(el, answer) {
   });
 }
 
-function askAppendToLog(turn) {
-  const log = document.getElementById('simAskLog');
-  const box = document.createElement('div');
-  box.className = 'sim-ask-turn';
-  const q = document.createElement('div'); q.className = 'sim-ask-q'; q.textContent = turn.question;
-  const a = document.createElement('div'); a.className = 'sim-ask-text';
-  if (turn.data) renderAskAnswer(a, turn.answer); else a.textContent = turn.answer;
-  box.append(q, a);
-  const parts = askMetaParts(turn.data);
-  if (parts.length) {
-    const m = document.createElement('div'); m.className = 'sim-ask-meta';
-    parts.forEach(t => { const s = document.createElement('span'); s.textContent = t; m.append(s); });
-    box.append(m);
+// The visitor's model choice, kept for their next visit.
+const askModelSel = document.getElementById('simAskModel');
+try { const m = localStorage.getItem('bw_ask_model'); if (m && [...askModelSel.options].some(o => o.value === m)) askModelSel.value = m; } catch (e) {}
+askModelSel.addEventListener('change', () => { try { localStorage.setItem('bw_ask_model', askModelSel.value); } catch (e) {} });
+
+// One chat bubble. Text goes in with textContent / renderAskAnswer only.
+function askBubble(kind) {
+  const chat = document.getElementById('simAskChat');
+  const b = document.createElement('div');
+  b.className = 'ask-bubble ' + kind;
+  chat.append(b);
+  chat.hidden = false;
+  chat.scrollTop = chat.scrollHeight;
+  return b;
+}
+
+// Fill an answer bubble: the answer, then sources, then the model line with
+// a "Show the query" link that opens the SQL under it.
+function askFillAnswer(bubble, data, choice) {
+  bubble.classList.remove('loading');
+  bubble.replaceChildren();
+  const text = document.createElement('div'); text.className = 'sim-ask-text';
+  if (data.answer) renderAskAnswer(text, data.answer); else text.textContent = 'No answer returned.';
+  bubble.append(text);
+  const links = (data.sources || []).slice(0, 4);
+  (data.actions || []).forEach(a => {
+    if (/^https?:\/\//.test(a.source || '') && !links.some(l => l.url === a.source))
+      links.push({ url: a.source, title: a.counter + ' ' + a.action + ' (' + a.ex_date + ')' });
+  });
+  if (links.length) {
+    const src = document.createElement('div'); src.className = 'sim-ask-sources';
+    const label = document.createElement('span'); label.textContent = 'Sources:'; src.append(label);
+    links.slice(0, 5).forEach(l => {
+      const a = document.createElement('a');
+      a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.textContent = l.title || l.url; src.append(a);
+    });
+    bubble.append(src);
   }
-  log.append(box);
-  log.hidden = false;
+  const meta = document.createElement('div'); meta.className = 'sim-ask-meta';
+  if (data.sqlBy || data.answerBy) {
+    const m = document.createElement('span');
+    m.textContent = data.sqlBy && data.sqlBy !== data.answerBy
+      ? 'Query: ' + askModelName(data.sqlBy) + ' · Answer: ' + askModelName(data.answerBy)
+      : askModelName(data.answerBy || data.sqlBy);
+    // Caimex was chosen but Llama wrote the answer: Caimex failed or was too slow.
+    if (choice === 'caimex' && /^@cf\//.test(data.answerBy || '')) m.textContent += ' (Caimex did not reply in time)';
+    meta.append(m);
+  }
+  if (data.sql) {
+    const pre = document.createElement('pre'); pre.className = 'sim-ask-sql'; pre.hidden = true;
+    pre.textContent = data.sql + '\n\nRows returned: ' + (data.rows ? data.rows.length : 0);
+    const t = document.createElement('button'); t.type = 'button'; t.textContent = 'Show the query';
+    t.onclick = () => { pre.hidden = !pre.hidden; t.textContent = pre.hidden ? 'Show the query' : 'Hide the query'; };
+    meta.append(t);
+    bubble.append(meta, pre);
+  } else if (meta.childNodes.length) bubble.append(meta);
+}
+
+function askError(bubble, msg) {
+  bubble.classList.remove('loading');
+  bubble.replaceChildren();
+  const t = document.createElement('div'); t.className = 'sim-ask-text error'; t.textContent = msg;
+  bubble.append(t);
 }
 
 async function askSimulator(question) {
   const seq = ++_askSeq;
-  if (_askCurrent) { askAppendToLog(_askCurrent); _askCurrent = null; }
-  document.getElementById('simAskQ').textContent = question;
-  const meta = document.getElementById('simAskMeta');
-  meta.hidden = true; meta.replaceChildren();
-  const answer = document.getElementById('simAskAnswer');
-  const text = document.getElementById('simAskText');
+  const choice = askModelSel.value;
   const btn = document.getElementById('simAskBtn');
-  const sqlToggle = document.getElementById('simAskSqlToggle');
-  const sql = document.getElementById('simAskSql');
-  answer.hidden = false;
+  const input = document.getElementById('simAskInput');
+  askBubble('user').textContent = question;
+  const bot = askBubble('bot loading');
+  const wait = document.createElement('div'); wait.className = 'sim-ask-text'; wait.textContent = 'Thinking…';
+  bot.append(wait);
+  input.value = '';
   document.getElementById('simAskClear').hidden = false;
-  text.className = 'sim-ask-text loading';
-  text.textContent = 'Thinking…';
-  sqlToggle.hidden = true; sql.hidden = true;
-  const sources = document.getElementById('simAskSources');
-  sources.hidden = true; sources.replaceChildren();
   btn.disabled = true;
   setAskFilter(null);  // a new question starts from the full chart
   try {
     const res = await fetch(ASK_WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question, history: _askHistory, session: _askSession }),
+      body: JSON.stringify({ question, history: _askHistory, session: _askSession, model: choice }),
     });
     const data = await res.json().catch(() => ({}));
-    if (seq !== _askSeq) return;
+    if (seq !== _askSeq) { if (data.answer) askFillAnswer(bot, data, choice); return; }
     if (!res.ok || data.error) {
-      text.className = 'sim-ask-text error';
-      text.textContent = res.status === 429
-        ? 'Too many questions in a short time — please wait a minute and try again.'
-        : 'Something went wrong answering that — try rephrasing the question.';
-      _askCurrent = { question, answer: text.textContent, data: null };
+      askError(bot, res.status === 429
+        ? 'Too many questions in a short time. Wait a minute and try again.'
+        : 'Something went wrong with that question. Try to ask it in a different way.');
       return;
     }
-    text.className = 'sim-ask-text';
-    if (data.answer) renderAskAnswer(text, data.answer); else text.textContent = 'No answer returned.';
+    askFillAnswer(bot, data, choice);
     if (data.answer) _askHistory = [..._askHistory, { question, answer: data.answer, sql: data.sql || '' }].slice(-3);
-    _askCurrent = { question, answer: data.answer || text.textContent, data };
-    const parts = askMetaParts(data);
-    parts.forEach(t => { const s = document.createElement('span'); s.textContent = t; meta.append(s); });
-    meta.hidden = !parts.length;
     setAskFilter(askFilterFromRows(data.rows));
-    // Where a reason came from: web pages found for a big move, or a
-    // corporate action on record (link only when its source is a URL).
-    const links = (data.sources || []).slice(0, 4);
-    (data.actions || []).forEach(a => {
-      if (/^https?:\/\//.test(a.source || '') && !links.some(l => l.url === a.source))
-        links.push({ url: a.source, title: a.counter + ' ' + a.action + ' (' + a.ex_date + ')' });
-    });
-    if (links.length) {
-      const label = document.createElement('span');
-      label.textContent = 'Sources:';
-      sources.append(label);
-      links.slice(0, 5).forEach(l => {
-        const a = document.createElement('a');
-        a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-        a.textContent = l.title || l.url;
-        sources.append(a);
-      });
-      sources.hidden = false;
-    }
-    if (data.sql) {
-      sqlToggle.hidden = false;
-      sqlToggle.textContent = 'Show the query';
-      sql.textContent = data.sql + '\n\nRows returned: ' + (data.rows ? data.rows.length : 0);
-    }
   } catch (err) {
-    if (seq !== _askSeq) return;
-    text.className = 'sim-ask-text error';
-    text.textContent = 'Couldn\'t reach the assistant — please try again in a moment.';
-    _askCurrent = { question, answer: text.textContent, data: null };
+    askError(bot, 'Could not reach the assistant. Try again in a moment.');
   } finally {
     if (seq === _askSeq) btn.disabled = false;
+    const chat = document.getElementById('simAskChat');
+    chat.scrollTop = chat.scrollHeight;
   }
 }
 
@@ -1541,29 +1536,19 @@ document.getElementById('simAskForm').addEventListener('submit', e => {
   const q = document.getElementById('simAskInput').value.trim();
   if (q) askSimulator(q);
 });
-document.querySelectorAll('.sim-ask-chip').forEach(chip => chip.addEventListener('click', () => {
-  document.getElementById('simAskInput').value = chip.textContent;
-  askSimulator(chip.textContent);
-}));
-// One click back to the starting state: empty box, no answer, every counter.
+document.querySelectorAll('.sim-ask-chip').forEach(chip => chip.addEventListener('click', () => askSimulator(chip.textContent)));
+// One click back to the starting state: empty chat, new session, every counter.
 document.getElementById('simAskClear').addEventListener('click', () => {
   document.getElementById('simAskInput').value = '';
-  document.getElementById('simAskAnswer').hidden = true;
-  document.getElementById('simAskSql').hidden = true;
-  document.getElementById('simAskSources').hidden = true;
+  const chat = document.getElementById('simAskChat');
+  chat.replaceChildren(); chat.hidden = true;
   document.getElementById('simAskClear').hidden = true;
-  const log = document.getElementById('simAskLog');
-  log.replaceChildren(); log.hidden = true;
-  _askCurrent = null;
+  _askSeq++;
   _askSession = newAskSession();
   _askHistory = [];
   setAskFilter(null);
+  document.getElementById('simAskBtn').disabled = false;
   document.getElementById('simAskInput').focus();
-});
-document.getElementById('simAskSqlToggle').addEventListener('click', () => {
-  const sql = document.getElementById('simAskSql');
-  sql.hidden = !sql.hidden;
-  document.getElementById('simAskSqlToggle').textContent = sql.hidden ? 'Show the query' : 'Hide the query';
 });
 
 // ─── BOOT ─────────────────────────────────────────────────────────────────────

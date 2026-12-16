@@ -89,7 +89,9 @@ const isExplainQuestion = (q) => WHY_RE.test(q) || ADVICE_RE.test(q);
 
 const SHORT_SHAPE = `Answer in at most 8 short sentences.`;
 const EXPLAIN_SHAPE = `This question asks what the facts mean, so do not only list them. Use this shape:
-1. Start with one or two sentences that give the meaning: the plain answer to the question.
+1. ALWAYS start with one or two plain sentences that give the meaning: the direct answer to the
+   question, before any heading. For a watchlist pick, for example: "Axia is on the list because it
+   fell much more than it usually does, and falls like this often partly recover the next day."
 2. Then short sections. Each section has a heading line in the form **Heading**, then one to
    three lines that start with "- ". Use only the sections the facts support, for example:
    **Why it is on the list**, **What we do not know**, **What the track record says**,
@@ -140,6 +142,9 @@ already in a form fit to read aloud:
   it as a %, e.g. a value of 6.54 means "+654%", never "+6.54%". Say this
   is a ZiG/local-currency figure if the question could be read as asking
   about USD returns.
+- Never write a column name (a word with underscores, such as model_mae or fall_rank) in the
+  answer. Say what it means in plain words, for example "the model's average error".
+- Write a gain with a + sign (+1.59%) and a loss with a minus sign.
 - Never repeat a raw float verbatim -- round every number you state to at
   most 2 decimal places (write "654.10%", not "6.5409836065573765").
 - usd_price_ibr, usd_price and close are prices -- state with a currency figure to
@@ -170,7 +175,8 @@ Watchlist and model rows (predictions / model_track_record):
 - For accuracy, compare model_mae with no_change_mae honestly: if model_mae is larger, say
   the model's predicted percentages have missed by more than simply assuming no change. Both are
   percentages: write them with a % sign (2.46%).
-- When you explain or judge a watchlist pick, also make these points where the facts allow:
+- When you explain or judge a watchlist pick, you MUST make all of these points (when the track
+  record is given). Say "the picks as a group", not "the model", for the track record results:
   - "Bullish" means the model ranks the counter high for a possible rebound. It is not a forecast
     of a specific increase.
   - The gain in the track record comes from the group of picks, not from one share: compare the
@@ -264,7 +270,8 @@ function withHistory(question, history) {
 }
 
 async function writeSql(env, messages, meta = {}) {
-  if (env.ANTHROPIC_API_KEY) {
+  const freeOnly = meta.modelChoice === "workers_ai";
+  if (env.ANTHROPIC_API_KEY && !freeOnly) {
     const [system, ...turns] = messages;
     try {
       const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 20_000 });
@@ -290,8 +297,8 @@ async function writeSql(env, messages, meta = {}) {
       }
     }
   }
-  if (env.CAIMEX_API_KEY && env.CAIMEX_SQL_MODEL) {
-    const text = await caimexChat(env, env.CAIMEX_SQL_MODEL, messages, 3000, meta, "sql");
+  if (env.CAIMEX_API_KEY && env.CAIMEX_SQL_MODEL && !freeOnly) {
+    const text = await caimexChat(env, env.CAIMEX_SQL_MODEL, messages, 3000, meta, "sql", 35_000);
     if (text) return { sql: extractSql(text), by: env.CAIMEX_SQL_MODEL };
   }
   // The free Workers AI model for this step is set by SQL_MODEL in wrangler.toml.
@@ -308,13 +315,13 @@ async function writeSql(env, messages, meta = {}) {
 // into meta.caimexErrors, so the question log and the monitor can show it.
 // DeepSeek V4 "thinks" before it replies and the thinking counts against
 // max_tokens: too low a limit gives an empty reply (finish_reason "length").
-async function caimexChat(env, model, messages, maxTokens, meta = {}, step = "") {
+async function caimexChat(env, model, messages, maxTokens, meta = {}, step = "", timeoutMs = 25_000) {
   try {
     const res = await fetch(`${env.CAIMEX_BASE_URL}/chat/completions`, {
       method: "POST",
       headers: { Authorization: `Bearer ${env.CAIMEX_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({ model, messages, max_tokens: maxTokens }),
-      signal: AbortSignal.timeout(25_000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
     const json = await res.json();
@@ -322,7 +329,7 @@ async function caimexChat(env, model, messages, maxTokens, meta = {}, step = "")
     if (!text) throw new Error(`empty reply (finish_reason: ${json?.choices?.[0]?.finish_reason || "unknown"})`);
     return text;
   } catch (e) {
-    const reason = e?.name === "TimeoutError" ? "timeout after 25 s" : String(e?.message || e).slice(0, 160);
+    const reason = e?.name === "TimeoutError" ? `timeout after ${timeoutMs / 1000} s` : String(e?.message || e).slice(0, 160);
     (meta.caimexErrors ||= []).push(`${step || "call"}: ${reason}`);
     console.error(`Caimex (${model}) failed; falling back to Workers AI:`, reason);
     return null;
@@ -488,6 +495,8 @@ async function handleAsk(request, env, origin, meta = {}) {
 
   const question = String(body.question || "").trim();
   meta.session = /^[a-z0-9-]{8,40}$/i.test(String(body.session || "")) ? String(body.session) : null;
+  // The visitor's model choice on the page: "caimex" (default) or "workers_ai".
+  meta.modelChoice = body.model === "workers_ai" ? "workers_ai" : "caimex";
   meta.outcome = "bad_request";
   if (!question) {
     return new Response(JSON.stringify({ error: "Missing 'question'." }), {
@@ -596,8 +605,10 @@ async function handleAsk(request, env, origin, meta = {}) {
     },
   ];
   let answer = null, answerBy = MODEL;
-  if (env.CAIMEX_API_KEY && env.CAIMEX_ANSWER_MODEL) {
-    answer = await caimexChat(env, env.CAIMEX_ANSWER_MODEL, answerMessages, 3000, meta, "answer");
+  // DeepSeek thinks before it writes, and a long explain-answer can take over
+  // 25 s: the answer step waits up to 55 s before the fallback takes over.
+  if (env.CAIMEX_API_KEY && env.CAIMEX_ANSWER_MODEL && meta.modelChoice !== "workers_ai") {
+    answer = await caimexChat(env, env.CAIMEX_ANSWER_MODEL, answerMessages, 3000, meta, "answer", 55_000);
     if (answer) answerBy = env.CAIMEX_ANSWER_MODEL;
   }
   if (!answer) answer = aiText(await env.AI.run(MODEL, { messages: answerMessages }));
