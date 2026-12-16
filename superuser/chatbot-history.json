@@ -341,12 +341,12 @@
  },
  {
   "date": "2026-12-16",
-  "questions": 1,
-  "sessions": 1,
+  "questions": 4,
+  "sessions": 2,
   "weak": 1,
-  "fallback": 0,
+  "fallback": 1,
   "searches": 0,
-  "p95_ms": 6385,
-  "problems": 0
+  "p95_ms": 32447,
+  "problems": 3
  }
 ]

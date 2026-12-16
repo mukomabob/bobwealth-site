@@ -1,35 +1,43 @@
 {
- "generated_at": "2026-12-16T00:50:08+00:00",
- "status": "ok",
+ "generated_at": "2026-12-16T10:52:03+00:00",
+ "status": "attention",
  "log_available": true,
  "last_24h": {
-  "questions": 1,
-  "sessions": 1,
+  "questions": 4,
+  "sessions": 2,
   "rate_limited": 0,
-  "answered": 1,
-  "answered_ok_pct": 0.0,
+  "answered": 4,
+  "answered_ok_pct": 75.0,
   "weak_answers": 1,
   "outcomes": {
-   "empty": 1
+   "empty": 1,
+   "ok": 3
   },
   "answer_models": {
-   "caimex": 1
+   "caimex": 3,
+   "workers_ai": 1
   },
   "sql_models": {
-   "caimex": 1
+   "caimex": 4
   },
   "web_searches": 0,
-  "latency_p50_ms": 6385,
-  "latency_p95_ms": 6385,
-  "top_counters": [],
+  "latency_p50_ms": 17637,
+  "latency_p95_ms": 32447,
+  "top_counters": [
+   {
+    "name": "Axia",
+    "count": 3
+   }
+  ],
   "countries": [
    {
     "name": "ZW",
-    "count": 1
+    "count": 4
    }
   ],
   "devices": {
-   "mobile": 1
+   "mobile": 1,
+   "desktop": 3
   },
   "hours_harare": [
    1,
@@ -44,7 +52,7 @@
    0,
    0,
    0,
-   0,
+   3,
    0,
    0,
    0,
@@ -57,30 +65,40 @@
    0,
    0
   ],
-  "est_caimex_spend_usd": 0.0013,
-  "caimex_errors": []
+  "est_caimex_spend_usd": 0.0039,
+  "caimex_errors": [
+   {
+    "name": "answer: timeout after 25 s",
+    "count": 1
+   }
+  ]
  },
  "last_7d": {
-  "questions": 3,
-  "sessions": 3,
+  "questions": 6,
+  "sessions": 4,
   "rate_limited": 0,
-  "answered": 3,
-  "answered_ok_pct": 66.7,
+  "answered": 6,
+  "answered_ok_pct": 83.3,
   "weak_answers": 1,
   "outcomes": {
-   "ok": 2,
+   "ok": 5,
    "empty": 1
   },
   "answer_models": {
-   "caimex": 3
+   "caimex": 5,
+   "workers_ai": 1
   },
   "sql_models": {
-   "caimex": 3
+   "caimex": 6
   },
   "web_searches": 0,
-  "latency_p50_ms": 6385,
-  "latency_p95_ms": 10870,
+  "latency_p50_ms": 10870,
+  "latency_p95_ms": 32447,
   "top_counters": [
+   {
+    "name": "Axia",
+    "count": 4
+   },
    {
     "name": "Kavango Resources Plc",
     "count": 1
@@ -108,20 +126,16 @@
    {
     "name": "Afdis",
     "count": 1
-   },
-   {
-    "name": "ART",
-    "count": 1
    }
   ],
   "countries": [
    {
     "name": "ZW",
-    "count": 3
+    "count": 6
    }
   ],
   "devices": {
-   "desktop": 1,
+   "desktop": 4,
    "mobile": 2
   },
   "hours_harare": [
@@ -137,7 +151,7 @@
    0,
    0,
    0,
-   0,
+   3,
    0,
    0,
    0,
@@ -150,29 +164,29 @@
    0,
    0
   ],
-  "est_caimex_spend_usd": 0.0039,
-  "caimex_errors": []
+  "est_caimex_spend_usd": 0.0065,
+  "caimex_errors": [
+   {
+    "name": "answer: timeout after 25 s",
+    "count": 1
+   }
+  ]
  },
- "problems": [],
- "weak_topics": [
-  {
-   "topic": "Short or incomplete ticker symbol inputs",
-   "count": 1
-  }
+ "problems": [
+  "The free fallback model wrote 1 of 4 answers. Caimex failed for these. Check the Caimex balance and status.",
+  "Caimex failed 1 time. The most common reason: answer: timeout after 25 s.",
+  "Answers are slow. 95% of answers took up to 32.4 seconds."
  ],
- "fixes": [
-  "Add a SQL prompt rule: map short inputs to a ticker in the symbol list before you write the query.",
-  "Add an answer rule: ask one short clarifying question when the input is a code with no clear company or metric.",
-  "Add a ticker alias list to settings. Include ZSE and VFEX symbols and common short forms."
- ],
+ "weak_topics": [],
+ "fixes": [],
  "review_model": "Caimex2/deepseek-ai/DeepSeek-V4-Flash",
  "review_error": null,
  "workflows": [
   {
    "name": "Deploy chatbot",
    "conclusion": "success",
-   "at": "2026-12-10T15:28:48Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/48580631004"
+   "at": "2026-12-16T10:42:16Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/49777581283"
   },
   {
    "name": "Daily FBC prices",
