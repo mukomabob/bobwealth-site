@@ -230,6 +230,11 @@ select option{background:var(--panel-2);color:var(--text)}
 .sim-ask-answer{margin-top:16px;background:var(--bg);border:1px solid var(--border);border-left:2px solid var(--text-2);padding:12px 14px}
 .sim-ask-text{font-size:13px;line-height:1.6;color:var(--text);white-space:pre-line}
 .sim-ask-text.loading{color:var(--text-3)}
+.sim-ask-text .ask-h{font-weight:600;color:var(--text);margin-top:10px}
+.sim-ask-text .ask-h:first-child{margin-top:0}
+.sim-ask-text ul{margin:2px 0 0;padding-left:18px;white-space:normal}
+.sim-ask-text li{margin:2px 0}
+.sim-ask-text .ask-note{margin-top:10px;font-size:11px;color:var(--text-3)}
 .sim-ask-text.error{color:var(--down)}
 .sim-ask-filter{margin-top:6px;font-family:var(--mono);font-size:10px;color:var(--text-2);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .sim-ask-filter button{background:transparent;border:1px solid var(--border);color:var(--text-2);font-family:var(--mono);font-size:10px;padding:2px 8px;cursor:pointer}
@@ -1396,12 +1401,52 @@ function askMetaParts(data) {
           'Web search: ' + (data.searched ? 'yes' : 'no')];
 }
 
+// Render an answer: "**Heading**" lines become headings, "- " lines become
+// bullets, **text** inside a line becomes bold, the closing "Not financial
+// advice" line is set small. Built with DOM nodes only -- the answer text is
+// never parsed as HTML.
+function renderAskAnswer(el, answer) {
+  el.replaceChildren();
+  let list = null, para = null;
+  const inline = (parent, line) => {
+    line.split(/(\*\*[^*]+\*\*)/).forEach(part => {
+      if (!part) return;
+      const m = part.match(/^\*\*([^*]+)\*\*$/);
+      if (m) { const b = document.createElement('strong'); b.textContent = m[1]; parent.append(b); }
+      else parent.append(document.createTextNode(part));
+    });
+  };
+  String(answer || '').split('\n').forEach(raw => {
+    const line = raw.trim();
+    if (!line) { list = null; para = null; return; }
+    const heading = line.match(/^\*\*([^*]+)\*\*:?$/) || line.match(/^#{1,4}\s+(.+)$/);
+    const bullet = line.match(/^[-*•]\s+(.+)$/);
+    if (heading) {
+      list = null; para = null;
+      const h = document.createElement('div'); h.className = 'ask-h'; h.textContent = heading[1]; el.append(h);
+    } else if (bullet) {
+      para = null;
+      if (!list) { list = document.createElement('ul'); el.append(list); }
+      const li = document.createElement('li'); inline(li, bullet[1]); list.append(li);
+    } else {
+      list = null;
+      if (/^not financial advice/i.test(line)) {
+        const n = document.createElement('div'); n.className = 'ask-note'; n.textContent = line; el.append(n); para = null; return;
+      }
+      if (!para) { para = document.createElement('div'); el.append(para); } else para.append(document.createTextNode(' '));
+      inline(para, line);
+      if (para.previousSibling && para.previousSibling.nodeName === 'DIV' && !para.style.marginTop) para.style.marginTop = '8px';
+    }
+  });
+}
+
 function askAppendToLog(turn) {
   const log = document.getElementById('simAskLog');
   const box = document.createElement('div');
   box.className = 'sim-ask-turn';
   const q = document.createElement('div'); q.className = 'sim-ask-q'; q.textContent = turn.question;
-  const a = document.createElement('div'); a.className = 'sim-ask-text'; a.textContent = turn.answer;
+  const a = document.createElement('div'); a.className = 'sim-ask-text';
+  if (turn.data) renderAskAnswer(a, turn.answer); else a.textContent = turn.answer;
   box.append(q, a);
   const parts = askMetaParts(turn.data);
   if (parts.length) {
@@ -1450,9 +1495,9 @@ async function askSimulator(question) {
       return;
     }
     text.className = 'sim-ask-text';
-    text.textContent = data.answer || 'No answer returned.';
+    if (data.answer) renderAskAnswer(text, data.answer); else text.textContent = 'No answer returned.';
     if (data.answer) _askHistory = [..._askHistory, { question, answer: data.answer, sql: data.sql || '' }].slice(-3);
-    _askCurrent = { question, answer: text.textContent, data };
+    _askCurrent = { question, answer: data.answer || text.textContent, data };
     const parts = askMetaParts(data);
     parts.forEach(t => { const s = document.createElement('span'); s.textContent = t; meta.append(s); });
     meta.hidden = !parts.length;

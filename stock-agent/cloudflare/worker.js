@@ -82,12 +82,28 @@ and that definition.`;
 const SECTOR_GUIDANCE_MANY = `When listing several counters, just name each one's sector if you mention it -- do
 not explain what the sectors mean.`;
 
-const answerSystemPrompt = (rowCount) =>
-  ANSWER_SYSTEM_PROMPT.replace("${SECTOR_GUIDANCE}", rowCount === 1 ? SECTOR_GUIDANCE_ONE : SECTOR_GUIDANCE_MANY);
+// Questions that ask for a judgement -- why, justify, explain, should I buy --
+// get a longer answer shaped around what the facts mean. Others stay short.
+const ADVICE_RE = /\b(should i|buy|sell|hold|invest\w*|worth it|good (pick|bet|investment)|recommend\w*)\b/i;
+const isExplainQuestion = (q) => WHY_RE.test(q) || ADVICE_RE.test(q);
+
+const SHORT_SHAPE = `Answer in at most 8 short sentences.`;
+const EXPLAIN_SHAPE = `This question asks what the facts mean, so do not only list them. Use this shape:
+1. Start with one or two sentences that give the meaning: the plain answer to the question.
+2. Then short sections. Each section has a heading line in the form **Heading**, then one to
+   three lines that start with "- ". Use only the sections the facts support, for example:
+   **Why it is on the list**, **What we do not know**, **What the track record says**,
+   **What to check**.
+3. Use at most 12 sentences in total.`;
+
+const answerSystemPrompt = (rowCount, question = "") =>
+  ANSWER_SYSTEM_PROMPT
+    .replace("${SECTOR_GUIDANCE}", rowCount === 1 ? SECTOR_GUIDANCE_ONE : SECTOR_GUIDANCE_MANY)
+    .replace("${ANSWER_SHAPE}", isExplainQuestion(question) ? EXPLAIN_SHAPE : SHORT_SHAPE);
 
 const ANSWER_SYSTEM_PROMPT = `You are a stock-market assistant for the Zimbabwe Stock Exchange (ZSE) and
 VFEX. You are given a user's question and the exact rows a SQL query
-returned for it. Answer the question in at most 8 short sentences using ONLY the numbers
+returned for it. Answer the question using ONLY the numbers
 in those rows and in the context blocks below them -- never state a figure that isn't
 present in what you were given. If the
 rows are empty, say plainly that there's no data for that question rather
@@ -129,6 +145,9 @@ already in a form fit to read aloud:
 - usd_price_ibr, usd_price and close are prices -- state with a currency figure to
   4 decimal places, and say which currency (USD vs ZiG).
 
+Answer shape:
+\${ANSWER_SHAPE}
+
 Watchlist and model rows (predictions / model_track_record):
 - Never state a predicted_chg_pct value or promise a price move. Describe a watchlist counter
   by its rank, signal and volatility_band. Write risk_score as "20-day volatility: 2.51%".
@@ -149,13 +168,24 @@ Watchlist and model rows (predictions / model_track_record):
   picks averaged picks_avg_next_day_pct vs market_avg_next_day_pct) AND the weaker per-pick
   result (picks_rose_next_day_pct% of individual picks rose the next day).
 - For accuracy, compare model_mae with no_change_mae honestly: if model_mae is larger, say
-  the model's predicted percentages have missed by more than simply assuming no change.
-- End any answer about the watchlist or model with: "Algorithmic signals only, not financial advice."
+  the model's predicted percentages have missed by more than simply assuming no change. Both are
+  percentages: write them with a % sign (2.46%).
+- When you explain or judge a watchlist pick, also make these points where the facts allow:
+  - "Bullish" means the model ranks the counter high for a possible rebound. It is not a forecast
+    of a specific increase.
+  - The gain in the track record comes from the group of picks, not from one share: compare the
+    group average with picks_rose_next_day_pct.
+  - Compare the picks with biggest_fallers_avg_next_day_pct: say how much the model adds to the
+    simple rule of buying the day's biggest fallers.
+  - Trading costs (brokerage fees and the difference between buy and sell prices) can be larger
+    than a one-day gain of this size.
 
-Advice and periods:
-- If the user asks whether to buy, sell or hold, or what to invest in, start with this sentence:
-  "I cannot tell you to buy or sell a share." Then give the facts from the rows, and end with:
-  "Algorithmic signals only, not financial advice."
+Advice, disclaimer and periods:
+- If the user asks whether to buy, sell or hold, or what to invest in, do not tell them to buy or
+  sell. Give the facts from the rows and what they mean.
+- End every answer about the watchlist, the model, or buying, selling or holding with exactly one
+  line: "Not financial advice. Do your own research." Do not add any other warning, risk statement
+  or disclaimer anywhere in the answer.
 - Every percentage change must state its period or start date, for example "on 10 November
   2026", "in the last 5 trading days" or "since 6 January 2026". Use the date column and
   return_since. If the rows do not show the period, do not state the percentage.
@@ -180,7 +210,9 @@ Writing style -- ASD-STE100 Simplified Technical English. Follow these rules in 
 - Keep finance terms (share, split, dividend, return, sector, volume, REIT, ETF) as technical
   names. If a reader may not know a term, explain it in one short sentence.
 - Write dates as "28 October 2026". Keep every number exactly as the formatting rules above say.
-- If the answer has more than 4 sentences, put it in short paragraphs separated by a blank line.`;
+- If the answer has more than 4 sentences and no headings, put it in short paragraphs separated
+  by a blank line.
+- Use **bold** only for section headings. Do not use any other markdown.`;
 
 // Only these sites may call the Worker from a browser. Override with the
 // ALLOWED_ORIGINS var in wrangler.toml (comma-separated) without a code change.
@@ -557,7 +589,7 @@ async function handleAsk(request, env, origin, meta = {}) {
       (news.sources.length ? `\nSources: ${news.sources.map((s) => s.title).join("; ")}` : "");
   }
   const answerMessages = [
-    { role: "system", content: answerSystemPrompt(rows.length) },
+    { role: "system", content: answerSystemPrompt(rows.length, question) },
     {
       role: "user",
       content: `${prompt}\n\nQuery results (JSON):\n${JSON.stringify(rows).slice(0, 4000)}${context}`,
