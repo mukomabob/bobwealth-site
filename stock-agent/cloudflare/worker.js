@@ -182,9 +182,18 @@ Watchlist and model rows (predictions / model_track_record):
      usual, ranked for a possible rebound").
   2. One line per pick, in rank order, that starts with "- ", for example:
      "- 1. Axia (VFEX): decreased 9.24%, 3.7 times its normal move. Calm."
-     If a pick increased, say on its line that it does not fit the rebound pattern.
-  3. **Track record**, then at most 3 short "- " lines: the group result, the per-pick result,
-     and the comparison with the biggest fallers.
+     ALWAYS give the market (ZSE or VFEX) after the name. If a pick increased, say on its line
+     that it does not fit the rebound pattern.
+  2b. Count the picks whose move_vs_normal is 1 or more AND that decreased. If that count is 2 or
+     less, add this line after the picks: "Few counters fell much more than usual on this date, so
+     this list is weaker than usual." Do not add it otherwise.
+  3. A heading line **Track record**, then exactly 3 short "- " lines when the track record is given:
+     - the group result with the day count, for example "The picks as a group beat the market on
+       45 of 59 days (76%)."
+     - the average next-day move against the market and against simply buying the day's biggest
+       fallers, for example "Picks averaged +1.79% the next day, against +0.16% for the market and
+       +0.95% for the biggest fallers."
+     - the per-pick result, for example "42% of individual picks rose the next day."
   4. The disclaimer line. Keep the whole answer short; do not explain each point at length.
 - Never state a predicted_chg_pct value or promise a price move. Describe a watchlist counter
   by its rank, signal and volatility_band. Write risk_score as "20-day volatility: 2.51%".
