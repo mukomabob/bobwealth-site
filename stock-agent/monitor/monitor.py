@@ -100,7 +100,7 @@ def model_group(model):
 def summarise(rows):
     """Numbers for one window of log rows (already filtered by time)."""
     questions = [r for r in rows if r["outcome"] != "rate_limited"]
-    answered = [r for r in questions if r["outcome"] in ("ok", "empty")]
+    answered = [r for r in questions if r["outcome"] in ("ok", "empty", "chat", "chat_followup")]
     outcomes, answer_models, sql_models, countries, devices, counters = {}, {}, {}, {}, {}, {}
     hours = [0] * 24
     for r in questions:
@@ -122,7 +122,7 @@ def summarise(rows):
             if part:
                 caimex_errors[part] = caimex_errors.get(part, 0) + 1
     latency = [r["latency_ms"] for r in answered if r["latency_ms"] is not None]
-    weak = [r for r in questions if r["outcome"] != "ok" or r["said_no_data"]]
+    weak = [r for r in questions if r["outcome"] not in ("ok", "chat", "chat_followup") or r["said_no_data"]]
     top = lambda d, n: [{"name": k, "count": v} for k, v in sorted(d.items(), key=lambda x: -x[1])[:n]]
     return {
         "questions": len(questions),
@@ -270,7 +270,7 @@ def main():
     latest_date, moves = data_checks(d1)
     problems = find_problems(day, week, workflows, latest_date, moves, now)
     weak = [r["question"] for r in day_rows
-            if r["outcome"] not in ("ok", "rate_limited") or r["said_no_data"]]
+            if r["outcome"] not in ("ok", "rate_limited", "chat", "chat_followup") or r["said_no_data"]]
     review = ask_caimex(problems, weak)
 
     report = {

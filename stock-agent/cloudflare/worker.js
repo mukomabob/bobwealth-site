@@ -74,8 +74,9 @@ const SECTOR_DEFINITIONS = `
 
 // Sector definitions go to the model only when the rows describe one counter:
 // given them alongside a list, it attached a definition to every name.
-const SECTOR_GUIDANCE_ONE = `Explain the counter's sector in one short clause for a reader who may not
-know the term, using ONLY the matching definition below (word it naturally, don't add to it):
+const SECTOR_GUIDANCE_ONE = `Name the counter's sector. Do NOT explain what the sector means, unless the
+question asks what the company does or what the sector means. Then explain it in one short clause,
+using ONLY the matching definition below (word it naturally, don't add to it):
 ${SECTOR_DEFINITIONS}
 The table has no company descriptions -- if asked what the company does, give only its sector
 and that definition.`;
@@ -87,7 +88,8 @@ not explain what the sectors mean.`;
 const ADVICE_RE = /\b(should i|buy|sell|hold|invest\w*|worth it|good (pick|bet|investment)|recommend\w*)\b/i;
 const isExplainQuestion = (q) => WHY_RE.test(q) || ADVICE_RE.test(q);
 
-const SHORT_SHAPE = `Answer in at most 8 short sentences.`;
+const SHORT_SHAPE = `Answer in at most 8 short sentences. If you list several counters, put each one on its
+own line that starts with "- ".`;
 const EXPLAIN_SHAPE = `This question asks what the facts mean, so do not only list them. Use this shape:
 1. ALWAYS start with one or two plain sentences that give the meaning: the direct answer to the
    question, before any heading. For a watchlist pick, for example: "Axia is on the list because it
@@ -102,6 +104,21 @@ const answerSystemPrompt = (rowCount, question = "") =>
   ANSWER_SYSTEM_PROMPT
     .replace("${SECTOR_GUIDANCE}", rowCount === 1 ? SECTOR_GUIDANCE_ONE : SECTOR_GUIDANCE_MANY)
     .replace("${ANSWER_SHAPE}", isExplainQuestion(question) ? EXPLAIN_SHAPE : SHORT_SHAPE);
+
+const CHAT_SYSTEM_PROMPT = `You are the "Ask the data" assistant on bobwealth.org, for the Zimbabwe Stock
+Exchange (ZSE) and VFEX. Use ASD-STE100 Simplified Technical English: short sentences, simple words.
+The user's message did not need a new database query. Reply to it like this:
+- If it asks about the earlier answers in this conversation (summarize, shorten, explain more simply,
+  what a word means, compare two things already shown), answer ONLY from those earlier answers. Never
+  add a figure, date or name that is not in them. A summary is at most 4 short lines that start
+  with "- ".
+- If it is a greeting or asks what you can do, reply in at most 3 sentences, then give 3 example
+  questions on lines that start with "- ": one about a specific counter (for example "How has Delta
+  done this year?"), one about the watchlist, and one about a sector or returns.
+- If it is not about ZSE/VFEX shares, prices, sectors, returns or the site's watchlist, say in one
+  sentence that you can only answer those questions, and suggest one example question about a counter.
+- Do not tell the user to buy or sell. Add no disclaimer unless the earlier answer you summarize
+  had one; then end with "Not financial advice. Do your own research."`;
 
 const ANSWER_SYSTEM_PROMPT = `You are a stock-market assistant for the Zimbabwe Stock Exchange (ZSE) and
 VFEX. You are given a user's question and the exact rows a SQL query
@@ -154,6 +171,16 @@ Answer shape:
 \${ANSWER_SHAPE}
 
 Watchlist and model rows (predictions / model_track_record):
+- When the rows are the watchlist (several counters with watchlist_rank), use this layout, whatever
+  the question shape above says:
+  1. One sentence: the date of the list and what the list is ("counters that fell much more than
+     usual, ranked for a possible rebound").
+  2. One line per pick, in rank order, that starts with "- ", for example:
+     "- 1. Axia (VFEX): decreased 9.24%, 3.7 times its normal move. Calm."
+     If a pick increased, say on its line that it does not fit the rebound pattern.
+  3. **Track record**, then at most 3 short "- " lines: the group result, the per-pick result,
+     and the comparison with the biggest fallers.
+  4. The disclaimer line. Keep the whole answer short; do not explain each point at length.
 - Never state a predicted_chg_pct value or promise a price move. Describe a watchlist counter
   by its rank, signal and volatility_band. Write risk_score as "20-day volatility: 2.51%".
 - To explain or justify a watchlist pick, build the answer from its "reason" column: today's move,
@@ -523,6 +550,27 @@ async function handleAsk(request, env, origin, meta = {}) {
   let { sql, by: sqlBy } = await writeSql(env, sqlMessages, meta);
   const check = validateSql(sql);
   meta.sqlBy = sqlBy;
+
+  // No query fits: a request about the chat itself ("summarize", "explain that
+  // simply", "what does bullish mean"), a greeting, or an off-topic question.
+  // The answer model replies from the earlier answers only -- no new figures.
+  if (!check.ok && check.reason === "not_answerable") {
+    const chatMessages = [
+      { role: "system", content: CHAT_SYSTEM_PROMPT },
+      { role: "user", content: prompt },
+    ];
+    let answer = null, answerBy = MODEL;
+    if (env.CAIMEX_API_KEY && env.CAIMEX_ANSWER_MODEL && meta.modelChoice !== "workers_ai") {
+      answer = await caimexChat(env, env.CAIMEX_ANSWER_MODEL, chatMessages, 2000, meta, "chat", 40_000);
+      if (answer) answerBy = env.CAIMEX_ANSWER_MODEL;
+    }
+    if (!answer) answer = aiText(await env.AI.run(MODEL, { messages: chatMessages }));
+    Object.assign(meta, { outcome: history.length ? "chat_followup" : "chat", rowCount: 0, answerBy });
+    return new Response(JSON.stringify({ answer: (answer || "").trim(), sql: null, rows: [], sqlBy, answerBy }), {
+      status: 200,
+      headers: { "Content-Type": "application/json", ...corsHeaders(origin) },
+    });
+  }
 
   if (!check.ok) {
     meta.outcome = check.reason === "not_answerable" ? "not_answerable" : "bad_sql";

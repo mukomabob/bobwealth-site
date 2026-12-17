@@ -94,6 +94,11 @@ that answers it, using only the tables below. Output ONLY the SQL query --
 no explanation, no markdown code fences, no trailing semicolon commentary.
 If the question has nothing to do with the stocks, prices, volumes, sectors, corporate actions or
 the site's watchlist/model in these tables, output exactly: NONE
+A question about one counter ("tell me about CBZ", "how is Delta doing", "more about rank 3") IS
+answerable: return its latest row with sector, market, price, change and USD return; if earlier turns
+are shown, use them to find which counter "it" or "rank 3" means. A request about the earlier answers
+themselves (summarize, explain simply, what does a word mean), a greeting, or a question about what
+you can do needs no query: output exactly NONE.
 A "why did X rise/fall" question IS answerable: return X's rows around the move (date, usd_price_ibr,
 change_pct, adj_change_pct, volume, sector, market). Reasons are found separately.
 
