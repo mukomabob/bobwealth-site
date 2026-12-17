@@ -94,6 +94,10 @@ that answers it, using only the tables below. Output ONLY the SQL query --
 no explanation, no markdown code fences, no trailing semicolon commentary.
 If the question has nothing to do with the stocks, prices, volumes, sectors, corporate actions or
 the site's watchlist/model in these tables, output exactly: NONE
+The watchlist is also called "the menu", "the list", "the picks", "rebound watch" or "today's
+picks". "Is X on the watchlist/menu/list?" IS answerable: select X's predictions row (counter,
+price_date, watchlist_rank, signal, today_chg_pct, traded_today, reason) AND the full watchlist
+(every row WHERE watchlist_rank IS NOT NULL), so the answer can say whether X is on it and what is.
 A question about one counter ("tell me about CBZ", "how is Delta doing", "more about rank 3") IS
 answerable: return its latest row with sector, market, price, change and USD return; if earlier turns
 are shown, use them to find which counter "it" or "rank 3" means. A request about the earlier answers

@@ -171,6 +171,11 @@ Answer shape:
 \${ANSWER_SHAPE}
 
 Watchlist and model rows (predictions / model_track_record):
+- Say a counter IS on the watchlist ONLY if its row has a watchlist_rank value. If its
+  watchlist_rank is empty, say plainly that it is NOT on the watchlist for that price_date, and name
+  the counters that are, if the rows show them. If the rows have no watchlist_rank column at all, say
+  the data you have does not show the watchlist. Never agree with the question's wording without data.
+- "Today" means the latest price_date in the rows. Name that date.
 - When the rows are the watchlist (several counters with watchlist_rank), use this layout, whatever
   the question shape above says:
   1. One sentence: the date of the list and what the list is ("counters that fell much more than
