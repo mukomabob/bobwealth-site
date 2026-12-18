@@ -1,71 +1,56 @@
 {
- "generated_at": "2026-12-17T11:20:14+00:00",
+ "generated_at": "2026-12-18T10:52:31+00:00",
  "status": "attention",
  "log_available": true,
  "last_24h": {
-  "questions": 5,
-  "sessions": 4,
+  "questions": 2,
+  "sessions": 1,
   "rate_limited": 0,
-  "answered": 5,
+  "answered": 2,
   "answered_ok_pct": 100.0,
   "weak_answers": 0,
   "outcomes": {
-   "ok": 5
+   "ok": 2
   },
   "answer_models": {
-   "caimex": 2,
-   "workers_ai": 3
+   "workers_ai": 2
   },
   "sql_models": {
-   "caimex": 2,
-   "workers_ai": 3
+   "workers_ai": 2
   },
   "web_searches": 0,
-  "latency_p50_ms": 6263,
-  "latency_p95_ms": 6717,
+  "latency_p50_ms": 5231,
+  "latency_p95_ms": 8617,
   "top_counters": [
    {
     "name": "Simbisa",
-    "count": 2
+    "count": 1
    },
    {
     "name": "Nampak",
-    "count": 2
+    "count": 1
    },
    {
     "name": "Zimplow Holdings Limited",
-    "count": 2
+    "count": 1
    },
    {
     "name": "Seedco Int",
-    "count": 2
+    "count": 1
    },
    {
     "name": "Invictus Energy ZDR",
-    "count": 2
-   },
-   {
-    "name": "Pfuma REIT",
-    "count": 1
-   },
-   {
-    "name": "Revitus",
-    "count": 1
-   },
-   {
-    "name": "Eagle REIT",
     "count": 1
    }
   ],
   "countries": [
    {
     "name": "ZW",
-    "count": 5
+    "count": 2
    }
   ],
   "devices": {
-   "mobile": 2,
-   "desktop": 3
+   "desktop": 2
   },
   "hours_harare": [
    0,
@@ -78,11 +63,6 @@
    0,
    0,
    0,
-   3,
-   0,
-   0,
-   0,
-   0,
    0,
    0,
    0,
@@ -91,77 +71,82 @@
    2,
    0,
    0,
+   0,
+   0,
+   0,
+   0,
+   0,
    0
   ],
-  "est_caimex_spend_usd": 0.0026,
+  "est_caimex_spend_usd": 0.0,
   "caimex_errors": []
  },
  "last_7d": {
-  "questions": 14,
+  "questions": 15,
   "sessions": 8,
   "rate_limited": 0,
-  "answered": 12,
-  "answered_ok_pct": 78.6,
+  "answered": 13,
+  "answered_ok_pct": 80.0,
   "weak_answers": 3,
   "outcomes": {
-   "ok": 11,
+   "ok": 12,
    "empty": 1,
    "not_answerable": 2
   },
   "answer_models": {
-   "caimex": 8,
-   "workers_ai": 4
+   "caimex": 7,
+   "workers_ai": 6
   },
   "sql_models": {
-   "caimex": 10,
-   "workers_ai": 4
+   "caimex": 9,
+   "workers_ai": 6
   },
   "web_searches": 0,
-  "latency_p50_ms": 6717,
+  "latency_p50_ms": 6499,
   "latency_p95_ms": 18031,
   "top_counters": [
    {
     "name": "Axia",
-    "count": 6
-   },
-   {
-    "name": "Tigere Reit",
-    "count": 2
-   },
-   {
-    "name": "Pfuma REIT",
-    "count": 2
+    "count": 5
    },
    {
     "name": "Simbisa",
-    "count": 2
+    "count": 3
    },
    {
     "name": "Nampak",
-    "count": 2
+    "count": 3
    },
    {
     "name": "Zimplow Holdings Limited",
-    "count": 2
+    "count": 3
    },
    {
     "name": "Seedco Int",
-    "count": 2
+    "count": 3
    },
    {
     "name": "Invictus Energy ZDR",
-    "count": 2
+    "count": 3
+   },
+   {
+    "name": "Delta",
+    "count": 1
+   },
+   {
+    "name": "Tn Cybertech Investments Holdings Limited",
+    "count": 1
    }
   ],
   "countries": [
    {
     "name": "ZW",
-    "count": 14
+    "count": 15
    }
   ],
   "devices": {
-   "desktop": 10,
-   "mobile": 4
+   "mobile": 4,
+   "desktop": 11
   },
   "hours_harare": [
    1,
@@ -179,9 +164,9 @@
    3,
    3,
    0,
+   2,
+   1,
    0,
-   1,
-   1,
    0,
    0,
    2,
@@ -189,7 +174,7 @@
    0,
    0
   ],
-  "est_caimex_spend_usd": 0.0104,
+  "est_caimex_spend_usd": 0.0091,
   "caimex_errors": [
    {
     "name": "answer: timeout after 25 s",
@@ -198,14 +183,14 @@
   ]
  },
  "problems": [
-  "The free fallback model wrote 3 of 5 answers. Caimex failed for these. Check the Caimex balance and status.",
-  "The free fallback model wrote 3 of 5 SQL queries. Caimex failed for these. Check the Caimex balance and status."
+  "The free fallback model wrote 2 of 2 answers. Caimex failed for these. Check the Caimex balance and status.",
+  "The free fallback model wrote 2 of 2 SQL queries. Caimex failed for these. Check the Caimex balance and status."
  ],
  "weak_topics": [],
  "fixes": [
-  "Check the provider balance and status before each run. Send a failed call to the paid model.",
-  "Set one retry for the free fallback model. Record the error code and the model name for each call.",
-  "Set a time limit for each call. If the free model passes the limit, use the paid model."
+  "Check the Caimex balance and status before the next run. Top up the account or restore the service.",
+  "Add a settings alert that fires when the primary model fails and the fallback model writes the answer.",
+  "Set a retry limit for the primary model in settings. Keep the free model as the last backup only."
  ],
  "review_model": "Caimex2/deepseek-ai/DeepSeek-V4-Flash",
  "review_error": null,
@@ -219,8 +204,8 @@
   {
    "name": "Daily FBC prices",
    "conclusion": "success",
-   "at": "2026-12-17T10:39:17Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/50033490531"
+   "at": "2026-12-18T10:07:53Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/50272772490"
   }
  ],
  "latest_price_date": "2026-12-16",
