@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T19:39:22.967Z",
+  "generated": "2026-12-19T10:00:52.834Z",
   "source": "https://www.remax.co.za (Zimbabwe listings)",
   "note": "Synced daily from remax.co.za by .github/workflows/remax-sync.yml",
   "listings": [
@@ -700,56 +700,6 @@
       },
       "url": "https://www.remax.co.za/property-for-sale-zimbabwe/bulawayo/bulawayo/fortunes-gate/4-bedroom-house-for-sale-in-fortunes-gate-68428938",
       "summary": "House For Sale - $240,000 Situated on a generous 1-acre stand, this well-maintained property offers comfortable family living with excellent outdoor entertaining space. Main House Features: * 4 spacious bedrooms * Main bedroom with walk-in closet and en-suite bathroom * Additional 1.5 bathrooms * Comfortable lounge and dining room * Large fitted kitchen with pantry * Front verandah * Beautifully p"
-    },
-    {
-      "listing_ref": "RMX-S66999626",
-      "listing_type": "Sale",
-      "status": "Active",
-      "property_type": "House",
-      "title": "4 Bedroom House For Sale in Waterfalls",
-      "suburb": "Waterfalls",
-      "region": "Harare",
-      "price_usd": 140000,
-      "price_period": null,
-      "bedrooms": 4,
-      "bathrooms": 2,
-      "parking": null,
-      "stand_size_m2": 1000,
-      "floor_size_m2": null,
-      "features": [
-        "Ensuite"
-      ],
-      "listed_date": "2026-06-18",
-      "agent": {
-        "name": "Farai Madondo"
-      },
-      "url": "https://www.remax.co.za/property-for-sale-zimbabwe/harare/harare/waterfalls/4-bedroom-house-for-sale-in-waterfalls-66999626",
-      "summary": "Located in the sought-after suburb of Waterfalls, this inviting 4-bedroom home sits on a generous 1,000sqm stand, offering plenty of space for comfortable family living and future expansion. The property features four well-sized bedrooms, including a main en-suite bedroom that provides privacy and convenience. A spacious lounge creates a warm and welcoming atmosphere, perfect for relaxing or enter"
-    },
-    {
-      "listing_ref": "RMX-S66992074",
-      "listing_type": "Sale",
-      "status": "Active",
-      "property_type": "House",
-      "title": "3 Bedroom House For Sale in Waterfalls",
-      "suburb": "Waterfalls",
-      "region": "Harare",
-      "price_usd": 130000,
-      "price_period": null,
-      "bedrooms": 3,
-      "bathrooms": 2,
-      "parking": null,
-      "stand_size_m2": 1000,
-      "floor_size_m2": null,
-      "features": [
-        "Ensuite"
-      ],
-      "listed_date": "2026-06-18",
-      "agent": {
-        "name": "Farai Madondo"
-      },
-      "url": "https://www.remax.co.za/property-for-sale-zimbabwe/harare/harare/waterfalls/3-bedroom-house-for-sale-in-waterfalls-66992074",
-      "summary": "Nestled in the desirable suburb of Waterfalls, this spacious 3-bedroom home sits on a generous 1,000sqm stand, offering ample space for comfortable family living and future development opportunities. The property features three well-sized bedrooms, including a main en-suite bedroom for added privacy and convenience. A welcoming lounge provides the perfect space for relaxation and entertaining, whi"
     },
     {
       "listing_ref": "RMX-S1001646024",
