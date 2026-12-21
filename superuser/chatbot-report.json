@@ -1,23 +1,57 @@
 {
- "generated_at": "2026-12-20T10:29:42+00:00",
- "status": "ok",
+ "generated_at": "2026-12-21T12:27:50+00:00",
+ "status": "attention",
  "log_available": true,
  "last_24h": {
-  "questions": 0,
-  "sessions": 0,
+  "questions": 3,
+  "sessions": 1,
   "rate_limited": 0,
-  "answered": 0,
-  "answered_ok_pct": null,
+  "answered": 3,
+  "answered_ok_pct": 100.0,
   "weak_answers": 0,
-  "outcomes": {},
-  "answer_models": {},
-  "sql_models": {},
+  "outcomes": {
+   "ok": 3
+  },
+  "answer_models": {
+   "caimex": 3
+  },
+  "sql_models": {
+   "caimex": 3
+  },
   "web_searches": 0,
-  "latency_p50_ms": null,
-  "latency_p95_ms": null,
-  "top_counters": [],
-  "countries": [],
-  "devices": {},
+  "latency_p50_ms": 9850,
+  "latency_p95_ms": 14011,
+  "top_counters": [
+   {
+    "name": "Caledonia",
+    "count": 3
+   },
+   {
+    "name": "Invictus Energy ZDR",
+    "count": 3
+   },
+   {
+    "name": "Hippo",
+    "count": 3
+   },
+   {
+    "name": "Axia",
+    "count": 3
+   },
+   {
+    "name": "CBZ",
+    "count": 3
+   }
+  ],
+  "countries": [
+   {
+    "name": "ZW",
+    "count": 3
+   }
+  ],
+  "devices": {
+   "mobile": 3
+  },
   "hours_harare": [
    0,
    0,
@@ -29,7 +63,7 @@
    0,
    0,
    0,
-   0,
+   3,
    0,
    0,
    0,
@@ -44,36 +78,44 @@
    0,
    0
   ],
-  "est_caimex_spend_usd": 0.0,
+  "est_caimex_spend_usd": 0.0039,
   "caimex_errors": []
  },
  "last_7d": {
-  "questions": 14,
-  "sessions": 7,
+  "questions": 17,
+  "sessions": 8,
   "rate_limited": 0,
-  "answered": 12,
-  "answered_ok_pct": 78.6,
+  "answered": 15,
+  "answered_ok_pct": 82.4,
   "weak_answers": 3,
   "outcomes": {
    "empty": 1,
-   "ok": 11,
+   "ok": 14,
    "not_answerable": 2
   },
   "answer_models": {
-   "caimex": 6,
+   "caimex": 9,
    "workers_ai": 6
   },
   "sql_models": {
-   "caimex": 8,
+   "caimex": 11,
    "workers_ai": 6
   },
   "web_searches": 0,
-  "latency_p50_ms": 6717,
+  "latency_p50_ms": 7285,
   "latency_p95_ms": 18031,
   "top_counters": [
    {
     "name": "Axia",
-    "count": 5
+    "count": 8
+   },
+   {
+    "name": "Invictus Energy ZDR",
+    "count": 6
+   },
+   {
+    "name": "CBZ",
+    "count": 4
    },
    {
     "name": "Simbisa",
@@ -92,26 +134,18 @@
     "count": 3
    },
    {
-    "name": "Invictus Energy ZDR",
+    "name": "Caledonia",
     "count": 3
-   },
-   {
-    "name": "Tn Cybertech Investments Holdings Limited",
-    "count": 1
-   },
-   {
-    "name": "CBZ",
-    "count": 1
    }
   ],
   "countries": [
    {
     "name": "ZW",
-    "count": 14
+    "count": 17
    }
   ],
   "devices": {
-   "mobile": 3,
+   "mobile": 6,
    "desktop": 11
   },
   "hours_harare": [
@@ -125,7 +159,7 @@
    0,
    0,
    0,
-   3,
+   6,
    0,
    3,
    3,
@@ -140,7 +174,7 @@
    0,
    0
   ],
-  "est_caimex_spend_usd": 0.0078,
+  "est_caimex_spend_usd": 0.0117,
   "caimex_errors": [
    {
     "name": "answer: timeout after 25 s",
@@ -148,10 +182,12 @@
    }
   ]
  },
- "problems": [],
+ "problems": [
+  "The last 'Daily FBC prices' workflow run did not succeed (failure)."
+ ],
  "weak_topics": [],
  "fixes": [],
- "review_model": null,
+ "review_model": "Caimex2/deepseek-ai/DeepSeek-V4-Flash",
  "review_error": null,
  "workflows": [
   {
@@ -162,9 +198,9 @@
   },
   {
    "name": "Daily FBC prices",
-   "conclusion": "success",
-   "at": "2026-12-18T20:52:26Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/50385892686"
+   "conclusion": "failure",
+   "at": "2026-12-21T11:17:27Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/50788664474"
   }
  ],
  "latest_price_date": "2026-12-18",
