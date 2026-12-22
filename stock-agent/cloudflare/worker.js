@@ -366,8 +366,14 @@ async function caimexChat(env, model, messages, maxTokens, meta = {}, step = "",
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
     const json = await res.json();
-    const text = aiText(json);
-    if (!text) throw new Error(`empty reply (finish_reason: ${json?.choices?.[0]?.finish_reason || "unknown"})`);
+    const finish = json?.choices?.[0]?.finish_reason || "unknown";
+    // A reply cut off at max_tokens can be only DeepSeek's thinking, with no
+    // answer. Never show it: fall back to Workers AI instead.
+    if (finish === "length") throw new Error(`cut off at max_tokens ${maxTokens} (finish_reason: length)`);
+    // Any other unusual end reason goes into the log, so the monitor shows it.
+    if (finish !== "stop") (meta.caimexErrors ||= []).push(`${step || "call"}: finish_reason ${finish}`);
+    const text = stripThinking(aiText(json));
+    if (!text) throw new Error(`empty reply after removing thinking (finish_reason: ${finish})`);
     return text;
   } catch (e) {
     const reason = e?.name === "TimeoutError" ? `timeout after ${timeoutMs / 1000} s` : String(e?.message || e).slice(0, 160);
@@ -375,6 +381,16 @@ async function caimexChat(env, model, messages, maxTokens, meta = {}, step = "",
     console.error(`Caimex (${model}) failed; falling back to Workers AI:`, reason);
     return null;
   }
+}
+
+// Remove a model's thinking from its reply: a closed <think>...</think> block,
+// or an open <think> block that was never closed. The thinking in a separate
+// reasoning_content field is never read, because aiText reads only content.
+function stripThinking(text) {
+  return String(text || "")
+    .replace(/<think>[\s\S]*?<\/think>/gi, "")
+    .replace(/<think>[\s\S]*$/i, "")
+    .trim();
 }
 
 // Workers AI models answer in different shapes: { response } (Llama),
@@ -575,7 +591,7 @@ async function handleAsk(request, env, origin, meta = {}) {
     ];
     let answer = null, answerBy = MODEL;
     if (env.CAIMEX_API_KEY && env.CAIMEX_ANSWER_MODEL && meta.modelChoice !== "workers_ai") {
-      answer = await caimexChat(env, env.CAIMEX_ANSWER_MODEL, chatMessages, 2000, meta, "chat", 40_000);
+      answer = await caimexChat(env, env.CAIMEX_ANSWER_MODEL, chatMessages, 4000, meta, "chat", 40_000);
       if (answer) answerBy = env.CAIMEX_ANSWER_MODEL;
     }
     if (!answer) answer = aiText(await env.AI.run(MODEL, { messages: chatMessages }));
@@ -670,7 +686,8 @@ async function handleAsk(request, env, origin, meta = {}) {
   // DeepSeek thinks before it writes, and a long explain-answer can take over
   // 25 s: the answer step waits up to 55 s before the fallback takes over.
   if (env.CAIMEX_API_KEY && env.CAIMEX_ANSWER_MODEL && meta.modelChoice !== "workers_ai") {
-    answer = await caimexChat(env, env.CAIMEX_ANSWER_MODEL, answerMessages, 3000, meta, "answer", 55_000);
+    // 6000 tokens: the thinking alone can use most of 3000 on a long answer.
+    answer = await caimexChat(env, env.CAIMEX_ANSWER_MODEL, answerMessages, 6000, meta, "answer", 55_000);
     if (answer) answerBy = env.CAIMEX_ANSWER_MODEL;
   }
   if (!answer) answer = aiText(await env.AI.run(MODEL, { messages: answerMessages }));
