@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T12:18:24+00:00",
+ "generated_at": "2026-12-23T11:55:26+00:00",
  "status": "attention",
  "log_available": true,
  "last_24h": {
@@ -48,39 +48,33 @@
   "caimex_errors": []
  },
  "last_7d": {
-  "questions": 17,
-  "sessions": 8,
+  "questions": 10,
+  "sessions": 6,
   "rate_limited": 0,
-  "answered": 15,
-  "answered_ok_pct": 82.4,
-  "weak_answers": 3,
+  "answered": 10,
+  "answered_ok_pct": 100.0,
+  "weak_answers": 0,
   "outcomes": {
-   "empty": 1,
-   "ok": 14,
-   "not_answerable": 2
+   "ok": 10
   },
   "answer_models": {
-   "caimex": 9,
-   "workers_ai": 6
+   "caimex": 5,
+   "workers_ai": 5
   },
   "sql_models": {
-   "caimex": 11,
-   "workers_ai": 6
+   "caimex": 5,
+   "workers_ai": 5
   },
   "web_searches": 0,
-  "latency_p50_ms": 7285,
-  "latency_p95_ms": 18031,
+  "latency_p50_ms": 6499,
+  "latency_p95_ms": 14011,
   "top_counters": [
-   {
-    "name": "Axia",
-    "count": 8
-   },
    {
     "name": "Invictus Energy ZDR",
     "count": 6
    },
    {
-    "name": "CBZ",
+    "name": "Axia",
     "count": 4
    },
    {
@@ -102,20 +96,24 @@
    {
     "name": "Caledonia",
     "count": 3
+   },
+   {
+    "name": "Hippo",
+    "count": 3
    }
   ],
   "countries": [
    {
     "name": "ZW",
-    "count": 17
+    "count": 10
    }
   ],
   "devices": {
-   "mobile": 6,
-   "desktop": 11
+   "mobile": 5,
+   "desktop": 5
   },
   "hours_harare": [
-   1,
+   0,
    0,
    0,
    0,
@@ -127,8 +125,8 @@
    0,
    6,
    0,
-   3,
-   3,
+   0,
+   0,
    0,
    2,
    0,
@@ -140,22 +138,18 @@
    0,
    0
   ],
-  "est_caimex_spend_usd": 0.0117,
-  "caimex_errors": [
-   {
-    "name": "answer: timeout after 25 s",
-    "count": 1
-   }
-  ]
+  "est_caimex_spend_usd": 0.0065,
+  "caimex_errors": []
  },
  "problems": [
-  "The last 'Daily FBC prices' workflow run did not succeed (failure)."
+  "The last 'Daily FBC prices' workflow run did not succeed (failure).",
+  "The newest price data is from 2026-12-18, 5 days ago. Check the daily FBC workflow."
  ],
  "weak_topics": [],
  "fixes": [
-  "Add a retry step and a failure alert to the daily price workflow. Log the name of the failing step and the error text in the run record.",
-  "Make the price load atomic. Write all rows in one transaction, roll back on error, and set the run status to failed with a short reason.",
-  "Add a data check before the load. If a ticker has no new rows, flag it and continue the run. One missing source must not stop all prices."
+  "Add a data-freshness check to the answer rules. If the newest price date is older than the last trading day, the answer must state the data date and warn the user.",
+  "Add a retry step and a failure alert to the daily FBC prices workflow. The alert must name the failed step.",
+  "Add a backfill step to the workflow. It must load any missing days from 2026-12-19 to today before the next run."
  ],
  "review_model": "Caimex2/deepseek-ai/DeepSeek-V4-Flash",
  "review_error": null,
@@ -169,8 +163,8 @@
   {
    "name": "Daily FBC prices",
    "conclusion": "failure",
-   "at": "2026-12-22T10:53:30Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/51038942673"
+   "at": "2026-12-23T11:00:18Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/51315498316"
   }
  ],
  "latest_price_date": "2026-12-18",
