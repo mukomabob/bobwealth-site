@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T11:55:26+00:00",
+ "generated_at": "2026-12-24T11:59:57+00:00",
  "status": "attention",
  "log_available": true,
  "last_24h": {
@@ -48,50 +48,30 @@
   "caimex_errors": []
  },
  "last_7d": {
-  "questions": 10,
-  "sessions": 6,
+  "questions": 5,
+  "sessions": 2,
   "rate_limited": 0,
-  "answered": 10,
+  "answered": 5,
   "answered_ok_pct": 100.0,
   "weak_answers": 0,
   "outcomes": {
-   "ok": 10
+   "ok": 5
   },
   "answer_models": {
-   "caimex": 5,
-   "workers_ai": 5
+   "workers_ai": 2,
+   "caimex": 3
   },
   "sql_models": {
-   "caimex": 5,
-   "workers_ai": 5
+   "workers_ai": 2,
+   "caimex": 3
   },
   "web_searches": 0,
-  "latency_p50_ms": 6499,
+  "latency_p50_ms": 8617,
   "latency_p95_ms": 14011,
   "top_counters": [
    {
     "name": "Invictus Energy ZDR",
-    "count": 6
-   },
-   {
-    "name": "Axia",
     "count": 4
-   },
-   {
-    "name": "Simbisa",
-    "count": 3
-   },
-   {
-    "name": "Nampak",
-    "count": 3
-   },
-   {
-    "name": "Zimplow Holdings Limited",
-    "count": 3
-   },
-   {
-    "name": "Seedco Int",
-    "count": 3
    },
    {
     "name": "Caledonia",
@@ -100,17 +80,37 @@
    {
     "name": "Hippo",
     "count": 3
+   },
+   {
+    "name": "Axia",
+    "count": 3
+   },
+   {
+    "name": "CBZ",
+    "count": 3
+   },
+   {
+    "name": "Simbisa",
+    "count": 1
+   },
+   {
+    "name": "Nampak",
+    "count": 1
+   },
+   {
+    "name": "Zimplow Holdings Limited",
+    "count": 1
    }
   ],
   "countries": [
    {
     "name": "ZW",
-    "count": 10
+    "count": 5
    }
   ],
   "devices": {
-   "mobile": 5,
-   "desktop": 5
+   "desktop": 2,
+   "mobile": 3
   },
   "hours_harare": [
    0,
@@ -123,7 +123,7 @@
    0,
    0,
    0,
-   6,
+   3,
    0,
    0,
    0,
@@ -133,23 +133,23 @@
    0,
    0,
    0,
-   2,
+   0,
    0,
    0,
    0
   ],
-  "est_caimex_spend_usd": 0.0065,
+  "est_caimex_spend_usd": 0.0039,
   "caimex_errors": []
  },
  "problems": [
   "The last 'Daily FBC prices' workflow run did not succeed (failure).",
-  "The newest price data is from 2026-12-18, 5 days ago. Check the daily FBC workflow."
+  "The newest price data is from 2026-12-18, 6 days ago. Check the daily FBC workflow."
  ],
  "weak_topics": [],
  "fixes": [
-  "Add a data-freshness check to the answer rules. If the newest price date is older than the last trading day, the answer must state the data date and warn the user.",
-  "Add a retry step and a failure alert to the daily FBC prices workflow. The alert must name the failed step.",
-  "Add a backfill step to the workflow. It must load any missing days from 2026-12-19 to today before the next run."
+  "Add a freshness rule to the answer rules. If the newest price is older than two trading days, the bot must state the data is stale. The bot must not present old prices as current.",
+  "Add a retry step to the daily FBC price workflow. Send an alert to the owner when a run fails or writes no rows.",
+  "Add a price-date line to every answer that uses prices. The line shows the newest price date, so users can judge the data."
  ],
  "review_model": "Caimex2/deepseek-ai/DeepSeek-V4-Flash",
  "review_error": null,
@@ -163,8 +163,8 @@
   {
    "name": "Daily FBC prices",
    "conclusion": "failure",
-   "at": "2026-12-23T11:00:18Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/51315498316"
+   "at": "2026-12-24T11:00:24Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/51570764459"
   }
  ],
  "latest_price_date": "2026-12-18",
