@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T11:59:57+00:00",
+ "generated_at": "2026-12-25T11:52:07+00:00",
  "status": "attention",
  "log_available": true,
  "last_24h": {
@@ -48,33 +48,31 @@
   "caimex_errors": []
  },
  "last_7d": {
-  "questions": 5,
-  "sessions": 2,
+  "questions": 3,
+  "sessions": 1,
   "rate_limited": 0,
-  "answered": 5,
+  "answered": 3,
   "answered_ok_pct": 100.0,
   "weak_answers": 0,
   "outcomes": {
-   "ok": 5
+   "ok": 3
   },
   "answer_models": {
-   "workers_ai": 2,
    "caimex": 3
   },
   "sql_models": {
-   "workers_ai": 2,
    "caimex": 3
   },
   "web_searches": 0,
-  "latency_p50_ms": 8617,
+  "latency_p50_ms": 9850,
   "latency_p95_ms": 14011,
   "top_counters": [
    {
-    "name": "Invictus Energy ZDR",
-    "count": 4
+    "name": "Caledonia",
+    "count": 3
    },
    {
-    "name": "Caledonia",
+    "name": "Invictus Energy ZDR",
     "count": 3
    },
    {
@@ -88,28 +86,15 @@
    {
     "name": "CBZ",
     "count": 3
-   },
-   {
-    "name": "Simbisa",
-    "count": 1
-   },
-   {
-    "name": "Nampak",
-    "count": 1
-   },
-   {
-    "name": "Zimplow Holdings Limited",
-    "count": 1
    }
   ],
   "countries": [
    {
     "name": "ZW",
-    "count": 5
+    "count": 3
    }
   ],
   "devices": {
-   "desktop": 2,
    "mobile": 3
   },
   "hours_harare": [
@@ -128,7 +113,7 @@
    0,
    0,
    0,
-   2,
+   0,
    0,
    0,
    0,
@@ -143,13 +128,13 @@
  },
  "problems": [
   "The last 'Daily FBC prices' workflow run did not succeed (failure).",
-  "The newest price data is from 2026-12-18, 6 days ago. Check the daily FBC workflow."
+  "The newest price data is from 2026-12-18, 7 days ago. Check the daily FBC workflow."
  ],
  "weak_topics": [],
  "fixes": [
-  "Add a freshness rule to the answer rules. If the newest price is older than two trading days, the bot must state the data is stale. The bot must not present old prices as current.",
-  "Add a retry step to the daily FBC price workflow. Send an alert to the owner when a run fails or writes no rows.",
-  "Add a price-date line to every answer that uses prices. The line shows the newest price date, so users can judge the data."
+  "Repair the daily price workflow. Re-run it to load the missing dates from 2026-12-19 to 2026-12-24. Add a retry step and a failure alert.",
+  "Add a price-age rule to the answer rules. If the newest price is more than 2 days old, show the price date and a clear stale-data warning.",
+  "Add a rule to the SQL prompt. Each query must return the newest price date. The answer must state that date."
  ],
  "review_model": "Caimex2/deepseek-ai/DeepSeek-V4-Flash",
  "review_error": null,
@@ -163,8 +148,8 @@
   {
    "name": "Daily FBC prices",
    "conclusion": "failure",
-   "at": "2026-12-24T11:00:24Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/51570764459"
+   "at": "2026-12-25T11:11:16Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/51775750013"
   }
  ],
  "latest_price_date": "2026-12-18",
