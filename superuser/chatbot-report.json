@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T11:21:32+00:00",
+ "generated_at": "2026-12-27T11:30:00+00:00",
  "status": "attention",
  "log_available": true,
  "last_24h": {
@@ -128,13 +128,13 @@
  },
  "problems": [
   "The last 'Daily FBC prices' workflow run did not succeed (failure).",
-  "The newest price data is from 2026-12-18, 8 days ago. Check the daily FBC workflow."
+  "The newest price data is from 2026-12-18, 9 days ago. Check the daily FBC workflow."
  ],
  "weak_topics": [],
  "fixes": [
-  "Add a data-age rule to the answer rules. The bot must show the price date in each answer. It must warn the user when the newest price is more than 3 trading days old.",
-  "Set the daily FBC workflow to retry 3 times on failure. Add an alert step that notifies the owner after the last retry fails.",
-  "Add a guard to the SQL prompt rules. The bot must not answer price questions from data older than 5 trading days. It must tell the user to check the feed status instead."
+  "Set the daily price workflow to retry three times when a run fails, then send an alert to the data owner.",
+  "Add an answer rule: if the newest price date is more than two trading days old, state that the data is stale and give the date.",
+  "Re-run the failed workflow to load the missing prices from 2026-12-19 to 2026-12-27."
  ],
  "review_model": "Caimex2/deepseek-ai/DeepSeek-V4-Flash",
  "review_error": null,
