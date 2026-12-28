@@ -1,101 +1,56 @@
 {
- "generated_at": "2026-12-27T11:30:00+00:00",
+ "generated_at": "2026-12-28T13:47:06+00:00",
  "status": "attention",
  "log_available": true,
  "last_24h": {
-  "questions": 0,
-  "sessions": 0,
-  "rate_limited": 0,
-  "answered": 0,
-  "answered_ok_pct": null,
-  "weak_answers": 0,
-  "outcomes": {},
-  "answer_models": {},
-  "sql_models": {},
-  "web_searches": 0,
-  "latency_p50_ms": null,
-  "latency_p95_ms": null,
-  "top_counters": [],
-  "countries": [],
-  "devices": {},
-  "hours_harare": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "est_caimex_spend_usd": 0.0,
-  "caimex_errors": []
- },
- "last_7d": {
-  "questions": 3,
+  "questions": 1,
   "sessions": 1,
   "rate_limited": 0,
-  "answered": 3,
+  "answered": 1,
   "answered_ok_pct": 100.0,
   "weak_answers": 0,
   "outcomes": {
-   "ok": 3
+   "ok": 1
   },
   "answer_models": {
-   "caimex": 3
+   "caimex": 1
   },
   "sql_models": {
-   "caimex": 3
+   "caimex": 1
   },
   "web_searches": 0,
-  "latency_p50_ms": 9850,
-  "latency_p95_ms": 14011,
+  "latency_p50_ms": 17977,
+  "latency_p95_ms": 17977,
   "top_counters": [
    {
     "name": "Caledonia",
-    "count": 3
+    "count": 1
    },
    {
     "name": "Invictus Energy ZDR",
-    "count": 3
+    "count": 1
    },
    {
     "name": "Hippo",
-    "count": 3
+    "count": 1
    },
    {
     "name": "Axia",
-    "count": 3
+    "count": 1
    },
    {
     "name": "CBZ",
-    "count": 3
+    "count": 1
    }
   ],
   "countries": [
    {
     "name": "ZW",
-    "count": 3
+    "count": 1
    }
   ],
   "devices": {
-   "mobile": 3
+   "mobile": 1
   },
   "hours_harare": [
    0,
@@ -108,7 +63,7 @@
    0,
    0,
    0,
-   3,
+   1,
    0,
    0,
    0,
@@ -123,18 +78,97 @@
    0,
    0
   ],
-  "est_caimex_spend_usd": 0.0039,
+  "est_caimex_spend_usd": 0.0013,
+  "caimex_errors": []
+ },
+ "last_7d": {
+  "questions": 1,
+  "sessions": 1,
+  "rate_limited": 0,
+  "answered": 1,
+  "answered_ok_pct": 100.0,
+  "weak_answers": 0,
+  "outcomes": {
+   "ok": 1
+  },
+  "answer_models": {
+   "caimex": 1
+  },
+  "sql_models": {
+   "caimex": 1
+  },
+  "web_searches": 0,
+  "latency_p50_ms": 17977,
+  "latency_p95_ms": 17977,
+  "top_counters": [
+   {
+    "name": "Caledonia",
+    "count": 1
+   },
+   {
+    "name": "Invictus Energy ZDR",
+    "count": 1
+   },
+   {
+    "name": "Hippo",
+    "count": 1
+   },
+   {
+    "name": "Axia",
+    "count": 1
+   },
+   {
+    "name": "CBZ",
+    "count": 1
+   }
+  ],
+  "countries": [
+   {
+    "name": "ZW",
+    "count": 1
+   }
+  ],
+  "devices": {
+   "mobile": 1
+  },
+  "hours_harare": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "est_caimex_spend_usd": 0.0013,
   "caimex_errors": []
  },
  "problems": [
   "The last 'Daily FBC prices' workflow run did not succeed (failure).",
-  "The newest price data is from 2026-12-18, 9 days ago. Check the daily FBC workflow."
+  "The newest price data is from 2026-12-18, 10 days ago. Check the daily FBC workflow."
  ],
  "weak_topics": [],
  "fixes": [
-  "Set the daily price workflow to retry three times when a run fails, then send an alert to the data owner.",
-  "Add an answer rule: if the newest price date is more than two trading days old, state that the data is stale and give the date.",
-  "Re-run the failed workflow to load the missing prices from 2026-12-19 to 2026-12-27."
+  "Repair the daily price workflow and rerun it for the missing dates.",
+  "Add a freshness rule: refuse price answers when the newest price is more than 3 days old.",
+  "Add an alert for each failed price workflow run."
  ],
  "review_model": "Caimex2/deepseek-ai/DeepSeek-V4-Flash",
  "review_error": null,
@@ -148,8 +182,8 @@
   {
    "name": "Daily FBC prices",
    "conclusion": "failure",
-   "at": "2026-12-25T22:28:24Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/51857453888"
+   "at": "2026-12-28T12:35:49Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/52296160485"
   }
  ],
  "latest_price_date": "2026-12-18",
