@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T10:00:52.834Z",
+  "generated": "2026-12-30T11:51:41.240Z",
   "source": "https://www.remax.co.za (Zimbabwe listings)",
   "note": "Synced daily from remax.co.za by .github/workflows/remax-sync.yml",
   "listings": [
@@ -669,37 +669,6 @@
       },
       "url": "https://www.remax.co.za/property-for-sale-zimbabwe/mashonaland-west/kariba/kariba/4-bedroom-house-for-sale-in-kariba-70875456",
       "summary": "Positioned on an expansive 3,019 m stand in the highly sought-after Mica Point suburb of Kariba, this exceptional 4-bedroom, 3-bathroom residence with a double garage offers an unrivalled opportunity to own a premium property overlooking the spectacular waters of Lake Kariba. Just a stone's throw from the lake, this home enjoys breath-taking panoramic views and an enviable setting in one of Zimbab"
-    },
-    {
-      "listing_ref": "RMX-S68428938",
-      "listing_type": "Sale",
-      "status": "Active",
-      "property_type": "House",
-      "title": "4 Bedroom House For Sale in Fortunes Gate",
-      "suburb": "Fortunes Gate",
-      "region": "Bulawayo",
-      "price_usd": 240000,
-      "price_period": null,
-      "bedrooms": 4,
-      "bathrooms": 2,
-      "parking": null,
-      "stand_size_m2": 4047,
-      "floor_size_m2": null,
-      "features": [
-        "Cottage",
-        "Carport",
-        "Ensuite",
-        "Veranda",
-        "Braai",
-        "Fitted Kitchen",
-        "Pantry"
-      ],
-      "listed_date": "2026-06-29",
-      "agent": {
-        "name": "Bertha Gwata"
-      },
-      "url": "https://www.remax.co.za/property-for-sale-zimbabwe/bulawayo/bulawayo/fortunes-gate/4-bedroom-house-for-sale-in-fortunes-gate-68428938",
-      "summary": "House For Sale - $240,000 Situated on a generous 1-acre stand, this well-maintained property offers comfortable family living with excellent outdoor entertaining space. Main House Features: * 4 spacious bedrooms * Main bedroom with walk-in closet and en-suite bathroom * Additional 1.5 bathrooms * Comfortable lounge and dining room * Large fitted kitchen with pantry * Front verandah * Beautifully p"
     },
     {
       "listing_ref": "RMX-S1001646024",
