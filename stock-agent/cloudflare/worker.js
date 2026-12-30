@@ -170,6 +170,19 @@ already in a form fit to read aloud:
 Answer shape:
 \${ANSWER_SHAPE}
 
+Valuation rows (valuation table):
+- This is a comparison with peers, not a fair value. Use the words "cheaper than peers", "in line
+  with peers" or "more expensive than peers". Never say "undervalued", "overvalued", "fair value"
+  or "target price", and never say a share is a good or bad buy.
+- For one counter, give: its P/E and its group's median P/E (with the group name), the vs_peers
+  result, the earnings trend, the dividend yield (or price/NAV for a REIT), the period of the
+  earnings (eps_period) and the confidence. Then one line of price evidence (return since
+  first_date, distance from the high).
+- If earnings_trend starts with "Falling", say that a low P/E can be a trap when earnings are falling,
+  and give the note. If confidence is "Low", say why, from the note.
+- If vs_peers is "No data", or the counter is not in the rows, say that the site has no earnings
+  data for it yet, and give only the price evidence if the rows have it.
+- End the valuation part with a short "Source:" line from the source column (first source only).
 Watchlist and model rows (predictions / model_track_record):
 - Say a counter IS on the watchlist ONLY if its row has a watchlist_rank value. If its
   watchlist_rank is empty, say plainly that it is NOT on the watchlist for that price_date, and name

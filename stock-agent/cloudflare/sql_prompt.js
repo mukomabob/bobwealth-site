@@ -86,6 +86,38 @@ Table: model_track_record (exactly one row: how the watchlist has done, replayed
   holdout_days                      INTEGER recent days used to test prediction error
   model_mae                         REAL    model's average miss, in percentage points
   no_change_mae                     REAL    average miss from simply predicting no change
+
+Table: valuation (one row per counter for 19 well-traded counters; latest prices; P/E compared with peers)
+  counter                TEXT    same names as prices.counter
+  market                 TEXT    'ZSE' or 'VFEX'
+  valuation_group        TEXT    'Consumer', 'Financials', 'Mining', 'Infrastructure' or 'REIT' (the peer group)
+  price_date             TEXT    date of the price used
+  usd_price              REAL
+  pe                     REAL    price / earnings per share; NULL when there is no EPS (REITs, no data)
+  group_median_pe        REAL    median P/E of the counter's group
+  pe_vs_median_pct       REAL    how far the P/E is from the group median, in % (negative = cheaper)
+  vs_peers               TEXT    'Cheaper than peers', 'In line with peers', 'More expensive than peers',
+                                 'No P/E comparison' or 'No data'
+  earnings_trend         TEXT    'Rising', 'Falling', 'Falling (H1 2026)', 'Flat', 'Too new' or 'No data'
+  div_yield_pct          REAL    dividends of the last 12 months / price, in %
+  price_to_nav           REAL    REITs only: price / net asset value per unit
+  eps                    REAL    earnings per share used (US cents; CBZ in ZiG cents)
+  eps_basis              TEXT    'basic', 'headline' or 'distribution'
+  dps_12m                REAL    dividends per share in the last 12 months (US cents)
+  nav_per_unit           REAL    REITs: US cents
+  figures_currency       TEXT
+  eps_period             TEXT    period the EPS covers, e.g. 'TTM to 30 Sep 2026'
+  eps_method             TEXT    how the EPS was worked out
+  confidence             TEXT    'High', 'Medium', 'Low' or 'None'
+  note                   TEXT    caveats, e.g. earnings fell in the last half year
+  source                 TEXT    where the figures come from
+  first_date             TEXT    first date of the price evidence
+  return_since_first_pct REAL    USD price change since first_date, %
+  return_3m_pct          REAL    USD price change over the last 3 months, %
+  pct_from_high          REAL    % below the highest price since first_date
+  pct_above_low          REAL    % above the lowest price since first_date
+  daily_volatility_pct   REAL    standard deviation of daily USD price changes, %
+  biggest_fall_pct       REAL    largest fall from a peak since first_date, %
 `.trim();
 
 export const SQL_SYSTEM_PROMPT = `You are a SQLite query writer for a stock-market database. Given a user's
@@ -154,6 +186,15 @@ Rules:
   volatility_band, move_vs_normal, fall_rank and reason; you may ORDER BY predicted_chg_pct but do
   not SELECT it. For "why", "justify" or "explain" questions about a pick, select the same columns
   for that counter.
+- Questions about value: cheap, expensive, undervalued, overvalued, fair value, worth, P/E,
+  price-to-earnings, valuation, "good value", dividend yield of a company, or price/NAV of a REIT use the
+  valuation table. Select counter, market, valuation_group, price_date, pe, group_median_pe,
+  pe_vs_median_pct, vs_peers, earnings_trend, div_yield_pct, price_to_nav, eps, eps_period,
+  confidence, note, source, return_since_first_pct, pct_from_high and daily_volatility_pct.
+  For one counter: WHERE UPPER(counter) LIKE UPPER('%Delta%'). For "cheapest" or "most expensive"
+  lists: WHERE pe IS NOT NULL ORDER BY pe_vs_median_pct (ASC for cheapest). For a group, add
+  WHERE valuation_group = 'Financials'. A counter that is not in the valuation table has no
+  valuation data: still query valuation for it (the answer will say so).
 - Questions about splits, dividends, bonus issues or other corporate actions use corporate_actions,
   e.g. WHERE UPPER(counter) LIKE UPPER('%West Prop%') ORDER BY ex_date DESC.
 - Questions about how accurate the model is, its track record, or whether the picks work

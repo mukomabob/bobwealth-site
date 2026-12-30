@@ -23,6 +23,9 @@ import os
 import sqlite3
 import sys
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import valuation  # noqa: E402  (stock-agent/valuation.py)
+
 BATCH_SIZE = 200
 
 COLUMNS = [
@@ -121,6 +124,12 @@ def export(db_path, out_path, predictions_path=DEFAULT_PREDICTIONS_PATH):
         "SELECT 1 FROM sqlite_master WHERE type='table' AND name='corporate_actions'").fetchone()
     actions = (conn.execute(f"SELECT {', '.join(ACTION_COLUMNS)} FROM corporate_actions").fetchall()
                if has_actions else [])
+    # Valuation evidence: never stop the whole export for it.
+    try:
+        val_rows = valuation.build_rows(conn)
+    except Exception as e:  # noqa: BLE001
+        print(f"valuation table left empty: {e}")
+        val_rows = []
     conn.close()
 
     if not rows:
@@ -142,11 +151,12 @@ def export(db_path, out_path, predictions_path=DEFAULT_PREDICTIONS_PATH):
     preds, record = prediction_rows(predictions_path)
     lines += insert_statements("predictions", PREDICTION_COLUMNS, preds)
     lines += insert_statements("model_track_record", TRACK_RECORD_COLUMNS, record)
+    lines += insert_statements("valuation", valuation.COLUMNS, val_rows)
 
     with open(out_path, "w") as f:
         f.write("\n".join(lines) + "\n")
 
-    print(f"Wrote {out_path} -- {len(rows):,} price rows, {len(preds)} prediction rows, {len(actions)} corporate action(s).")
+    print(f"Wrote {out_path} -- {len(rows):,} price rows, {len(preds)} prediction rows, {len(actions)} corporate action(s), {len(val_rows)} valuation rows.")
 
 
 if __name__ == "__main__":

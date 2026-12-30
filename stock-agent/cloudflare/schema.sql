@@ -96,3 +96,40 @@ CREATE TABLE corporate_actions (
 );
 
 CREATE INDEX idx_actions_counter ON corporate_actions(counter, ex_date);
+
+-- Valuation evidence for 19 well-traded counters (stock-agent/valuation.py):
+-- P/E against the median P/E of the counter's group, dividend yield, price/NAV
+-- for REITs, earnings trend, and price evidence. One row per counter, latest prices.
+DROP TABLE IF EXISTS valuation;
+
+CREATE TABLE valuation (
+  "counter"                TEXT,
+  "market"                 TEXT,
+  "valuation_group"        TEXT,
+  "price_date"             TEXT,
+  "usd_price"              REAL,
+  "pe"                     REAL,
+  "group_median_pe"        REAL,
+  "pe_vs_median_pct"       REAL,
+  "vs_peers"               TEXT,
+  "earnings_trend"         TEXT,
+  "div_yield_pct"          REAL,
+  "price_to_nav"           REAL,
+  "eps"                    REAL,
+  "eps_basis"              TEXT,
+  "dps_12m"                REAL,
+  "nav_per_unit"           REAL,
+  "figures_currency"       TEXT,
+  "eps_period"             TEXT,
+  "eps_method"             TEXT,
+  "confidence"             TEXT,
+  "note"                   TEXT,
+  "source"                 TEXT,
+  "first_date"             TEXT,
+  "return_since_first_pct" REAL,
+  "return_3m_pct"          REAL,
+  "pct_from_high"          REAL,
+  "pct_above_low"          REAL,
+  "daily_volatility_pct"   REAL,
+  "biggest_fall_pct"       REAL
+);
