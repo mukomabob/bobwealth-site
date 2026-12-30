@@ -1,59 +1,23 @@
 {
- "generated_at": "2026-12-29T13:12:05+00:00",
+ "generated_at": "2026-12-30T12:25:14+00:00",
  "status": "attention",
  "log_available": true,
  "last_24h": {
-  "questions": 2,
-  "sessions": 2,
+  "questions": 0,
+  "sessions": 0,
   "rate_limited": 0,
-  "answered": 2,
-  "answered_ok_pct": 100.0,
+  "answered": 0,
+  "answered_ok_pct": null,
   "weak_answers": 0,
-  "outcomes": {
-   "ok": 2
-  },
-  "answer_models": {
-   "workers_ai": 1,
-   "caimex": 1
-  },
-  "sql_models": {
-   "workers_ai": 1,
-   "caimex": 1
-  },
+  "outcomes": {},
+  "answer_models": {},
+  "sql_models": {},
   "web_searches": 0,
-  "latency_p50_ms": 6385,
-  "latency_p95_ms": 13555,
-  "top_counters": [
-   {
-    "name": "Caledonia",
-    "count": 2
-   },
-   {
-    "name": "Invictus Energy ZDR",
-    "count": 2
-   },
-   {
-    "name": "Hippo",
-    "count": 2
-   },
-   {
-    "name": "Axia",
-    "count": 2
-   },
-   {
-    "name": "CBZ",
-    "count": 2
-   }
-  ],
-  "countries": [
-   {
-    "name": "ZW",
-    "count": 2
-   }
-  ],
-  "devices": {
-   "desktop": 2
-  },
+  "latency_p50_ms": null,
+  "latency_p95_ms": null,
+  "top_counters": [],
+  "countries": [],
+  "devices": {},
   "hours_harare": [
    0,
    0,
@@ -66,9 +30,9 @@
    0,
    0,
    0,
-   1,
    0,
-   1,
+   0,
+   0,
    0,
    0,
    0,
@@ -80,7 +44,7 @@
    0,
    0
   ],
-  "est_caimex_spend_usd": 0.0013,
+  "est_caimex_spend_usd": 0.0,
   "caimex_errors": []
  },
  "last_7d": {
@@ -166,16 +130,14 @@
   "caimex_errors": []
  },
  "problems": [
-  "The free fallback model wrote 1 of 2 answers. Caimex failed for these. Check the Caimex balance and status.",
-  "The free fallback model wrote 1 of 2 SQL queries. Caimex failed for these. Check the Caimex balance and status.",
   "The last 'Daily FBC prices' workflow run did not succeed (failure).",
-  "The newest price data is from 2026-12-18, 11 days ago. Check the daily FBC workflow."
+  "The newest price data is from 2026-12-18, 12 days ago. Check the daily FBC workflow."
  ],
  "weak_topics": [],
  "fixes": [
-  "Add a balance check for the Caimex provider. Send an alert when the balance is low. Run the check each day before the workflows start.",
-  "Add a data-age rule to the answer rules. If the newest price is older than 2 trading days, state the price date and warn the user. Do not present stale prices as current.",
-  "Add a retry and a second fallback provider for failed SQL queries and answers. Alert the operator when the daily price workflow fails."
+  "Add a rule to the answer rules. Each answer must state the newest price date. If the data is older than 3 days, the answer must say that the data is stale.",
+  "Add a retry step and an alert step to the daily FBC workflow settings. The alert must fire when a run fails.",
+  "Add a data-age check to the SQL prompt rules. If the newest price is older than 5 days, the answer must warn the user before it gives a price."
  ],
  "review_model": "Caimex2/deepseek-ai/DeepSeek-V4-Flash",
  "review_error": null,
@@ -189,8 +151,8 @@
   {
    "name": "Daily FBC prices",
    "conclusion": "failure",
-   "at": "2026-12-29T11:47:20Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/52513870797"
+   "at": "2026-12-30T11:23:37Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/52739664260"
   }
  ],
  "latest_price_date": "2026-12-18",
