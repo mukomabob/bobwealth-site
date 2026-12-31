@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T12:25:14+00:00",
+ "generated_at": "2026-12-31T12:47:42+00:00",
  "status": "attention",
  "log_available": true,
  "last_24h": {
@@ -131,13 +131,13 @@
  },
  "problems": [
   "The last 'Daily FBC prices' workflow run did not succeed (failure).",
-  "The newest price data is from 2026-12-18, 12 days ago. Check the daily FBC workflow."
+  "The newest price data is from 2026-12-18, 13 days ago. Check the daily FBC workflow."
  ],
  "weak_topics": [],
  "fixes": [
-  "Add a rule to the answer rules. Each answer must state the newest price date. If the data is older than 3 days, the answer must say that the data is stale.",
-  "Add a retry step and an alert step to the daily FBC workflow settings. The alert must fire when a run fails.",
-  "Add a data-age check to the SQL prompt rules. If the newest price is older than 5 days, the answer must warn the user before it gives a price."
+  "Repair the Daily FBC prices workflow. Check the login and the credentials. Add a retry step. Send an alert when the run fails.",
+  "Add a data-freshness rule to the SQL prompt and the answer rules. The assistant must state the newest price date. The assistant must not present stale prices as current prices.",
+  "Add a monitor check. Send an alert when the newest price is more than one trading day old."
  ],
  "review_model": "Caimex2/deepseek-ai/DeepSeek-V4-Flash",
  "review_error": null,
@@ -145,14 +145,14 @@
   {
    "name": "Deploy chatbot",
    "conclusion": "success",
-   "at": "2026-12-17T08:58:52Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/50015352867"
+   "at": "2026-12-30T23:07:02Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/52833526214"
   },
   {
    "name": "Daily FBC prices",
    "conclusion": "failure",
-   "at": "2026-12-30T11:23:37Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/52739664260"
+   "at": "2026-12-31T11:42:00Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/52958210730"
   }
  ],
  "latest_price_date": "2026-12-18",
