@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T13:17:29+00:00",
+ "generated_at": "2027-01-02T11:50:22+00:00",
  "status": "attention",
  "log_available": true,
  "last_24h": {
@@ -131,13 +131,13 @@
  },
  "problems": [
   "The last 'Daily FBC prices' workflow run did not succeed (failure).",
-  "The newest price data is from 2026-12-18, 14 days ago. Check the daily FBC workflow."
+  "The newest price data is from 2026-12-18, 15 days ago. Check the daily FBC workflow."
  ],
  "weak_topics": [],
  "fixes": [
-  "Repair the failed 'Daily FBC prices' workflow run, then re-run it to load the missing prices.",
-  "Add a check to the workflow. Send an alert when the run fails or when the newest price date is more than 3 days old.",
-  "Add an answer rule: when the newest price date is more than 3 days old, state that date and the data gap in the answer."
+  "Change the workflow settings: add 3 automatic retries to the daily FBC run. Send an alert to the owner when the run fails again.",
+  "Add an answer rule: if the newest price date is more than 2 trading days old, state the data date and say that the data is stale. Do not present old prices as current prices.",
+  "Add an SQL prompt rule: always return the newest price date with the result. Filter out dates after today."
  ],
  "review_model": "Caimex2/deepseek-ai/DeepSeek-V4-Flash",
  "review_error": null,
@@ -151,8 +151,8 @@
   {
    "name": "Daily FBC prices",
    "conclusion": "failure",
-   "at": "2027-01-01T11:55:56Z",
-   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/53134914782"
+   "at": "2027-01-02T00:57:38Z",
+   "url": "https://github.com/mukomabob/bobwealth-site/actions/runs/53226182383"
   }
  ],
  "latest_price_date": "2026-12-18",
